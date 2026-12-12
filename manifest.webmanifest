@@ -1,12 +1,12 @@
 {
   "name": "YIG · 一次一件事",
   "short_name": "YIG",
-  "description": "反传统清单的 iOS 优先单线程秩序工具：大脑倒空、直觉分流、单任务专注与无罪结案。",
+  "description": "YIG Studio — iOS 优先零卡顿单线程秩序与语音倒空 PWA。",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "background_color": "#080A0E",
+  "theme_color": "#080A0E",
   "icons": [
     {
       "src": "./icon.svg",
