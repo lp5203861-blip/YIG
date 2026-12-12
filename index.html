@@ -589,7 +589,7 @@
       transform: translate3d(0, 4px, 0) scale(0.96);
     }
 
-    /* Resting pill: subtle quiet glass seat */
+    /* Resting pill: subtle quiet glass seat with soft diffuse reflection */
     .dock-slider {
       position: absolute;
       top: 5px;
@@ -597,74 +597,169 @@
       left: 6px;
       width: calc((100% - 12px) / 4);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.18);
       pointer-events: none;
       will-change: transform;
       transform-origin: center center;
-      z-index: 3; /* Sits OVER icons like a real crystal droplet lens, with 100% clear center! */
+      z-index: 1;
       transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
     html[data-theme="light"] .dock-slider {
-      background: rgba(0, 0, 0, 0.052);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: linear-gradient(180deg, rgba(236, 241, 248, 0.92) 0%, rgba(226, 232, 242, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    /* Lifted 3D Crystal Water-Droplet Lens (protrudes above & below bar, crystal clear center, thick refractive glass wall!) */
+    /* Lifted 3D Water-Droplet Lens: real optical refraction portal + internal diffuse reflection & caustics */
     .dock-slider.lifted {
+      z-index: 3;
       background: radial-gradient(
-        ellipse 72% 68% at 50% 48%,
-        rgba(255, 255, 255, 0.01) 0%,
-        rgba(255, 255, 255, 0.03) 58%,
-        rgba(255, 255, 255, 0.22) 86%,
-        rgba(255, 255, 255, 0.42) 100%
+        ellipse 80% 74% at 50% 44%,
+        rgba(34, 40, 52, 0.68) 0%,
+        rgba(42, 50, 66, 0.78) 62%,
+        rgba(96, 130, 178, 0.58) 88%,
+        rgba(210, 232, 255, 0.42) 100%
       );
-      -webkit-backdrop-filter: blur(0.4px) saturate(145%) contrast(1.06) brightness(1.05);
-      backdrop-filter: blur(0.4px) saturate(145%) contrast(1.06) brightness(1.05);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.08);
+      backdrop-filter: blur(10px) saturate(185%) brightness(1.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
       box-shadow:
-        0 12px 28px -4px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.14),
-        inset 0 3px 5px rgba(255, 255, 255, 0.72),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.28),
-        inset 4px 0 6px rgba(90, 185, 255, 0.24),
-        inset -4px 0 6px rgba(155, 115, 255, 0.22);
+        0 14px 30px -4px rgba(0, 0, 0, 0.52),
+        0 0 0 0.5px rgba(255, 255, 255, 0.22),
+        inset 0 2.5px 4px rgba(255, 255, 255, 0.78),
+        inset 0 -4px 8px rgba(120, 185, 255, 0.26),
+        inset 3.5px 0 6px rgba(70, 185, 255, 0.26),
+        inset -3.5px 0 6px rgba(155, 110, 255, 0.24);
     }
     html[data-theme="light"] .dock-slider.lifted {
       background: radial-gradient(
-        ellipse 74% 70% at 50% 48%,
-        rgba(255, 255, 255, 0.01) 0%,
-        rgba(255, 255, 255, 0.04) 56%,
-        rgba(255, 255, 255, 0.52) 86%,
-        rgba(255, 255, 255, 0.88) 100%
+        ellipse 80% 74% at 50% 44%,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(246, 250, 255, 0.80) 60%,
+        rgba(228, 240, 255, 0.88) 86%,
+        rgba(255, 255, 255, 0.96) 100%
       );
-      -webkit-backdrop-filter: blur(0.4px) saturate(135%) contrast(1.05) brightness(1.02);
-      backdrop-filter: blur(0.4px) saturate(135%) contrast(1.05) brightness(1.02);
+      -webkit-backdrop-filter: blur(10px) saturate(175%) brightness(1.04);
+      backdrop-filter: blur(10px) saturate(175%) brightness(1.04);
       border: 1.5px solid rgba(255, 255, 255, 0.98);
       box-shadow:
-        0 12px 28px -4px rgba(0, 0, 0, 0.18),
-        0 2px 8px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(0, 0, 0, 0.07),
-        inset 0 3px 5px rgba(255, 255, 255, 1),
-        inset 0 -4px 6px rgba(0, 0, 0, 0.08),
-        inset 4px 0 6px rgba(0, 145, 255, 0.22),
-        inset -4px 0 6px rgba(130, 100, 255, 0.18);
+        0 12px 28px -4px rgba(0, 0, 0, 0.16),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        0 0 0 0.5px rgba(0, 0, 0, 0.06),
+        inset 0 2.5px 4px rgba(255, 255, 255, 1),
+        inset 0 -4px 8px rgba(110, 165, 235, 0.24),
+        inset 3.5px 0 6px rgba(0, 150, 255, 0.22),
+        inset -3.5px 0 6px rgba(135, 95, 255, 0.18);
     }
-    /* Crisp top curved meniscus reflection inside lifted glass droplet */
+
+    /* Layer 1 & 2 inside droplet: Dual-Layer Optical Refraction Portal (core lens + curved rim prism) */
+    .dock-lens-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity;
+    }
+    .dock-lens-world {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 54px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .dock-lens-world .nav-item {
+      pointer-events: none;
+      transform: none !important;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    /* Curved glass wall rim refraction: optically bends & disperses icons crossing the outer meniscus */
+    .dock-lens-rim {
+      -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.92) 84%, #000 100%);
+      mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.92) 84%, #000 100%);
+    }
+    .dock-lens-rim .dock-lens-world {
+      filter: blur(0.65px) saturate(165%) drop-shadow(-1.6px 0 0 rgba(0, 155, 255, 0.72)) drop-shadow(1.6px 0 0 rgba(145, 95, 255, 0.58));
+    }
+
+    /* Layer 3 inside droplet: Internal Diffuse Reflection + Bottom Caustic Bounce Light */
+    .dock-lens-diffuse {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity;
+      background:
+        /* Overhead soft skylight diffuse reflection */
+        radial-gradient(ellipse 84% 44% at var(--glint-x, 50%) 6%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.20) 55%, rgba(255, 255, 255, 0) 100%),
+        /* Bottom inner caustic light concentration (refracted light pooling at lower curve) */
+        radial-gradient(ellipse 74% 36% at var(--caustic-x, 50%) 98%, rgba(255, 255, 255, 0.72) 0%, rgba(165, 218, 255, 0.30) 50%, rgba(255, 255, 255, 0) 100%),
+        /* Soft Fresnel side-wall diffuse wrap */
+        linear-gradient(90deg, rgba(120, 200, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 22%, rgba(255, 255, 255, 0.03) 78%, rgba(165, 130, 255, 0.14) 100%);
+    }
+    html[data-theme="dark"] .dock-lens-diffuse {
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 84% 44% at var(--glint-x, 50%) 6%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.10) 55%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 74% 36% at var(--caustic-x, 50%) 98%, rgba(190, 230, 255, 0.38) 0%, rgba(110, 180, 255, 0.16) 50%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(90deg, rgba(90, 190, 255, 0.18) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 76%, rgba(165, 120, 255, 0.16) 100%);
+    }
+
+    /* Crisp curved top meniscus specular highlight */
     .dock-slider::after {
       content: "";
       position: absolute;
-      inset: 2px 14% auto 14%;
-      height: 30%;
+      inset: 2px 12% auto 12%;
+      height: 28%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%);
       opacity: 0;
-      transition: opacity 150ms ease;
+      transition: opacity 140ms ease;
       pointer-events: none;
     }
     .dock-slider.lifted::after {
-      opacity: 0.9;
+      opacity: 0.92;
+    }
+
+
+    /* Custom WebGL GLSL 3D Liquid Glass Droplet Engine (Protruding overscan canvas) */
+    .bottom-dock.webgl-active {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .bottom-dock.webgl-active > .dock-slider {
+      display: none !important;
+    }
+    .bottom-dock.webgl-active > .nav-item {
+      opacity: 0.001 !important;
+      pointer-events: none;
+    }
+    .dock-webgl-canvas {
+      position: absolute;
+      left: -18px;
+      right: -18px;
+      top: -22px;
+      bottom: -22px;
+      width: calc(100% + 36px);
+      height: calc(100% + 44px);
+      pointer-events: none;
+      z-index: 5;
+      display: block;
     }
 
     .nav-item {
@@ -794,7 +889,7 @@
       <div>
         <div class="brand-eyebrow">
           <span class="brand-dot"></span>
-          <span>YIG · v3.0</span>
+          <span>YIG · v4.2</span>
           <span style="opacity:.4">·</span>
           <span id="date-label"></span>
         </div>
@@ -828,7 +923,8 @@
   <!-- Floating Bottom Tab Bar -->
   <nav class="bottom-dock-wrap" aria-label="底部导航">
     <div id="bottom-dock" class="bottom-dock dock-glass">
-      <div id="dock-slider" class="dock-slider" aria-hidden="true"></div>
+      <canvas id="dock-webgl" class="dock-webgl-canvas" aria-hidden="true"></canvas>
+      <div id="dock-slider" class="dock-slider" aria-hidden="true"><div id="dock-lens-core" class="dock-lens-layer dock-lens-core"><div id="dock-world-core" class="dock-lens-world"></div></div><div id="dock-lens-rim" class="dock-lens-layer dock-lens-rim"><div id="dock-world-rim" class="dock-lens-world"></div></div><div id="dock-lens-diffuse" class="dock-lens-diffuse"></div></div>
       <button type="button" data-tab="dump" class="nav-item press">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         <span>倒空</span>
@@ -1998,36 +2094,555 @@
 
       let dockScaleVel = 0;
 
-      const navItemEls = Array.from(document.querySelectorAll('.nav-item'));
+      const navItemEls = Array.from(dockEl ? dockEl.querySelectorAll(':scope > .nav-item') : document.querySelectorAll('.nav-item'));
       const dockWrapEl = document.querySelector('.bottom-dock-wrap');
+      const lensCoreLayer = document.getElementById('dock-lens-core');
+      const lensRimLayer = document.getElementById('dock-lens-rim');
+      const lensDiffuseLayer = document.getElementById('dock-lens-diffuse');
+      const worldCoreEl = document.getElementById('dock-world-core');
+      const worldRimEl = document.getElementById('dock-world-rim');
+
+      function syncDockLensContent() {
+        if (!worldCoreEl || !worldRimEl) return;
+        const markup = navItemEls.map((el) => {
+          const clone = el.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+          clone.style.transform = '';
+          clone.style.filter = '';
+          clone.style.opacity = '';
+          return clone.outerHTML;
+        }).join('');
+        worldCoreEl.innerHTML = markup;
+        worldRimEl.innerHTML = markup;
+      }
+
+      function syncDockLensActive(activeIdx) {
+        [worldCoreEl, worldRimEl].forEach((world) => {
+          if (!world) return;
+          const items = world.children;
+          for (let i = 0; i < items.length; i++) {
+            items[i].classList.toggle('active', i === activeIdx);
+          }
+        });
+      }
+
+
+      // =========================================================================
+      // Custom WebGL GLSL 3D Liquid Glass Engine (Bypasses Safari CSS Limits)
+      // Real 3D Rounded-Capsule SDF -> Analytical Surface Normal -> Snell's Law
+      // RGB Chromatic Dispersion + Multi-Tap Internal Diffuse Reflection + Caustics
+      // =========================================================================
+      const dockGLCanvas = document.getElementById('dock-webgl');
+      let glCtx = null;
+      let glProg = null;
+      let glTex = null;
+      let glUniforms = {};
+      let texCanvas = null;
+      let tex2d = null;
+      let glReady = false;
+      let glOverscanX = 18;
+      let glOverscanY = 22;
+      let cachedDockRect = { left: 0, width: 360, height: 66 };
+      function refreshDockRect() {
+        if (!dockEl) return;
+        const r = dockEl.getBoundingClientRect();
+        if (r.width > 40) cachedDockRect = { left: r.left, width: r.width, height: r.height };
+      }
+
+      function initDockWebGL() {
+        if (!dockGLCanvas || !dockEl) return false;
+        const gl = dockGLCanvas.getContext('webgl', {
+          alpha: true,
+          antialias: true,
+          premultipliedAlpha: true,
+          powerPreference: 'high-performance'
+        });
+        if (!gl) return false;
+
+        const vsSrc = `
+          attribute vec2 a_pos;
+          varying vec2 v_uv;
+          void main() {
+            v_uv = a_pos * 0.5 + 0.5;
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+          }
+        `;
+
+        const fsSrc = `
+          precision highp float;
+          varying vec2 v_uv;
+
+          uniform sampler2D u_tex;
+          uniform vec2 u_res;
+          uniform vec2 u_dockHalf;
+          uniform vec2 u_dropCenter;
+          uniform vec2 u_dropHalf;
+          uniform float u_lift;
+          uniform float u_vel;
+          uniform float u_dark;
+
+          float sdRoundBox(vec2 p, vec2 b, float r) {
+            vec2 q = abs(p) - b + vec2(r);
+            return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+          }
+
+          vec2 sdDropGrad(vec2 p, vec2 b, float r) {
+            vec2 s = vec2(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0);
+            vec2 q = abs(p) - b + vec2(r);
+            if (q.x > 0.0 || q.y > 0.0) {
+              vec2 m = max(q, 0.0);
+              float l = length(m);
+              return l > 0.0001 ? s * (m / l) : vec2(0.0);
+            }
+            return q.x > q.y ? vec2(s.x, 0.0) : vec2(0.0, s.y);
+          }
+
+          vec4 sampleDock(vec2 cssPos) {
+            vec2 uv = (cssPos / u_res) + 0.5;
+            if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0);
+            return texture2D(u_tex, uv);
+          }
+
+          vec3 boostSat(vec3 c, float sat) {
+            float luma = dot(c, vec3(0.299, 0.587, 0.114));
+            return clamp(mix(vec3(luma), c, sat), 0.0, 1.0);
+          }
+
+          void main() {
+            vec2 p = vec2(v_uv.x - 0.5, 0.5 - v_uv.y) * u_res;
+            float dockR = u_dockHalf.y;
+            float dDock = sdRoundBox(p, u_dockHalf, dockR);
+            vec4 baseCol = sampleDock(p);
+
+            vec2 dp = p - u_dropCenter;
+            float dropR = min(u_dropHalf.x, u_dropHalf.y);
+            float dDrop = sdRoundBox(dp, u_dropHalf, dropR);
+
+            // Soft elevation shadow cast outside the lifted 3D droplet
+            if (dDrop > 0.0) {
+              float shDist = sdRoundBox(dp - vec2(0.0, 5.0 * u_lift + 1.0), u_dropHalf, dropR);
+              float shAlpha = exp(-max(0.0, shDist) * mix(0.32, 0.15, u_lift)) * mix(0.05, u_dark > 0.5 ? 0.44 : 0.17, u_lift);
+              float outA = baseCol.a + shAlpha * (1.0 - baseCol.a);
+              vec3 darkBase = baseCol.rgb * (1.0 - shAlpha * 0.85);
+              vec3 outRgb = mix(vec3(0.0), darkBase, step(0.01, baseCol.a));
+              gl_FragColor = vec4(outRgb, max(baseCol.a, outA));
+              return;
+            }
+
+            // Inside the 3D Liquid Glass Droplet
+            float aa = smoothstep(0.0, -1.25, dDrop);
+            float edgeDist = max(0.0, -dDrop);
+            float rimW = mix(10.0, 22.0, u_lift);
+            // t = 0 in crystal center, t = 1 at outer curved glass wall
+            float t = clamp(1.0 - edgeDist / rimW, 0.0, 1.0);
+
+            // Analytical 3D convex dome normal
+            vec2 grad = sdDropGrad(dp, u_dropHalf, dropR);
+            float rimSlope = (t / max(0.16, sqrt(max(0.02, 1.0 - t * t * 0.90)))) * mix(0.24, 1.38, u_lift);
+            vec2 centerSlope = (dp / max(u_dropHalf, vec2(1.0))) * mix(0.03, 0.16, u_lift);
+            vec3 N = normalize(vec3(grad * rimSlope + centerSlope, 1.0));
+
+            // 1. SNELL'S LAW CURVED-WALL REFRACTION + PRISMATIC RGB DISPERSION
+            // Center: gentle crystal magnification; Rim: dramatic convex lens bending of icons & dock border!
+            vec2 centerMag = -dp * mix(0.012, 0.14, u_lift);
+            vec2 rimBend = -N.xy * (pow(t, 1.75) * mix(1.8, 22.0, u_lift) + mix(0.0, 2.5, u_lift));
+            vec2 velShift = vec2(-clamp(u_vel, -10.0, 10.0) * 0.30 * u_lift, 0.0);
+
+            vec2 refractOff = centerMag + rimBend + velShift;
+            float disp = pow(t, 1.55) * mix(0.01, 0.36, u_lift);
+
+            vec4 sR = sampleDock(p + refractOff * (1.0 - disp));
+            vec4 sG = sampleDock(p + refractOff);
+            vec4 sB = sampleDock(p + refractOff * (1.0 + disp * 1.25));
+
+            vec3 envBg = u_dark > 0.5 ? vec3(0.10, 0.12, 0.16) : vec3(0.985, 0.99, 1.0);
+            vec3 colR = mix(envBg, sR.rgb / max(0.001, sR.a), sR.a);
+            vec3 colG = mix(envBg, sG.rgb / max(0.001, sG.a), sG.a);
+            vec3 colB = mix(envBg, sB.rgb / max(0.001, sB.a), sB.a);
+
+            // Vivid chromatic dispersion accent where dark/blue icon strokes cross the curved glass wall
+            vec3 refractRgb = vec3(colR.r, colG.g, colB.b);
+            float chromaEdge = length(colR - colB);
+            vec3 prismBoost = vec3(0.05, 0.58, 1.0) * chromaEdge * pow(t, 1.2) * 0.85 * u_lift;
+            refractRgb = boostSat(refractRgb, mix(1.0, 1.22, u_lift)) + prismBoost * (u_dark > 0.5 ? 0.65 : -0.45);
+            // Actually tint dispersed edges cleanly toward cyan/blue/violet (subtractive on white, additive on dark)
+            if (u_dark < 0.5) {
+              vec3 cyanTint = vec3(0.15, 0.68, 1.0);
+              vec3 violetTint = vec3(0.55, 0.38, 1.0);
+              vec3 edgeSpectrum = mix(cyanTint, violetTint, clamp(dp.x / max(1.0, u_dropHalf.x) * 0.5 + 0.5, 0.0, 1.0));
+              refractRgb = mix(refractRgb, edgeSpectrum, clamp(chromaEdge * 1.15 * pow(t, 1.1) * u_lift, 0.0, 0.68));
+            }
+
+            // 2. INTERNAL DIFFUSE REFLECTION (4-tap hardware-bilinear diamond scatter — 2x faster, 120fps)
+            float blurRad = mix(1.5, 5.2, u_lift) * (0.30 + 0.92 * pow(t, 1.3));
+            vec2 baseDiffPos = p + refractOff * 0.65;
+            vec4 t0 = sampleDock(baseDiffPos + vec2( blurRad,  blurRad) * 0.7071);
+            vec4 t1 = sampleDock(baseDiffPos + vec2(-blurRad,  blurRad) * 0.7071);
+            vec4 t2 = sampleDock(baseDiffPos + vec2( blurRad, -blurRad) * 0.7071);
+            vec4 t3 = sampleDock(baseDiffPos + vec2(-blurRad, -blurRad) * 0.7071);
+            vec3 diffuseRgb = (
+              mix(envBg, t0.rgb / max(0.001, t0.a), t0.a) +
+              mix(envBg, t1.rgb / max(0.001, t1.a), t1.a) +
+              mix(envBg, t2.rgb / max(0.001, t2.a), t2.a) +
+              mix(envBg, t3.rgb / max(0.001, t3.a), t3.a)
+            ) * 0.25;
+
+            // Keep center crystal-sharp (low diffuse), ramp smooth internal diffuse reflection toward curved glass wall
+            float diffuseMix = mix(0.12, 0.06 + 0.34 * pow(t, 1.45), u_lift);
+            vec3 glassRgb = mix(refractRgb, diffuseRgb, diffuseMix);
+
+            // Resting subtle frosted pill tint
+            if (u_lift < 0.99) {
+              vec3 restTint = u_dark > 0.5 ? vec3(0.95) : vec3(0.91, 0.93, 0.96);
+              glassRgb = mix(glassRgb, restTint, (1.0 - u_lift) * (u_dark > 0.5 ? 0.10 : 0.28));
+            }
+
+            // 3. PHYSICAL GLASS DEPTH & DIFFUSE CAUSTIC LIGHTING (No white-on-white washout!)
+            float velTilt = clamp(u_vel * 0.045, -0.35, 0.35);
+            vec3 lightTop = normalize(vec3(-velTilt, -0.72, 0.69));
+            vec3 lightBottom = normalize(vec3(velTilt * 1.1, 0.78, 0.62));
+
+            float fresnel = pow(1.0 - clamp(N.z, 0.0, 1.0), 2.1);
+            float topSpec = pow(max(0.0, dot(N, lightTop)), 16.0) * mix(0.18, 0.78, u_lift);
+            float bottomCaustic = pow(max(0.0, dot(N, lightBottom)), 2.8) * mix(0.06, 0.42, u_lift);
+
+            if (u_dark < 0.5) {
+              // Cool silver-blue glass wall absorption (gives unmistakable 3D water rim depth on pure white!)
+              float rimDepth = smoothstep(0.54, 0.95, t) * (1.0 - smoothstep(0.94, 1.0, t));
+              vec3 glassWallTint = mix(vec3(0.84, 0.88, 0.94), vec3(0.76, 0.87, 0.98), clamp(dp.y / max(1.0, u_dropHalf.y) * 0.5 + 0.5, 0.0, 1.0));
+              glassRgb = mix(glassRgb, glassRgb * glassWallTint, rimDepth * mix(0.25, 0.72, u_lift));
+
+              // Luminous bottom caustic diffuse glow (bright ice-white/cyan crescent at bottom inner wall)
+              glassRgb = mix(glassRgb, vec3(0.92, 0.97, 1.0), bottomCaustic * 0.55);
+
+              // Crisp bright top meniscus specular highlight
+              glassRgb = mix(glassRgb, vec3(1.0), topSpec * 0.85);
+
+              // Delicate outer refractive rim hairline (light silver-cyan outer edge, just like Apple Music!)
+              float outerRim = smoothstep(2.0, 0.4, edgeDist);
+              vec3 outerCol = mix(vec3(0.82, 0.87, 0.94), vec3(0.98, 0.99, 1.0), smoothstep(0.3, -0.6, dp.y / max(1.0, u_dropHalf.y)));
+              glassRgb = mix(glassRgb, outerCol, outerRim * mix(0.35, 0.85, u_lift));
+            } else {
+              // Dark mode Liquid Glass: luminous icy Fresnel rim + cyan/violet dispersion + soft internal caustic
+              vec3 prismRim = mix(vec3(0.35, 0.78, 1.0), vec3(0.68, 0.50, 1.0), clamp(dp.x / max(1.0, u_dropHalf.x) * 0.5 + 0.5, 0.0, 1.0));
+              glassRgb += vec3(0.70, 0.88, 1.0) * bottomCaustic * 0.35;
+              glassRgb += vec3(1.0) * topSpec * 0.65;
+              glassRgb = mix(glassRgb, mix(vec3(1.0), prismRim, 0.38), fresnel * mix(0.20, 0.62, u_lift));
+              float outerRim = smoothstep(1.8, 0.3, edgeDist);
+              glassRgb = mix(glassRgb, vec3(0.94, 0.97, 1.0), outerRim * mix(0.30, 0.82, u_lift));
+            }
+
+            // True transparency where droplet protrudes above/below the dock pill!
+            float sampleCov = max(sG.a, max(sR.a, sB.a));
+            float rimVis = smoothstep(0.55, 1.0, t) * 0.55 + topSpec * 0.45 + bottomCaustic * 0.35;
+            float protrudeAlpha = clamp(mix(0.26, 0.92, clamp(rimVis, 0.0, 1.0)), 0.24, 0.96);
+            float dropAlpha = mix(protrudeAlpha, 0.99, smoothstep(0.05, 0.85, sampleCov));
+
+            vec4 dropCol = vec4(clamp(glassRgb, 0.0, 1.0) * dropAlpha, dropAlpha);
+            vec4 finalCol = mix(baseCol, dropCol, aa);
+            gl_FragColor = finalCol;
+          }
+        `;
+
+        function compile(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            console.warn('Dock WebGL shader error:', gl.getShaderInfoLog(s));
+            return null;
+          }
+          return s;
+        }
+
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return false;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        glCtx = gl;
+        glProg = prog;
+        glTex = tex;
+        glUniforms = {
+          u_tex: gl.getUniformLocation(prog, 'u_tex'),
+          u_res: gl.getUniformLocation(prog, 'u_res'),
+          u_dockHalf: gl.getUniformLocation(prog, 'u_dockHalf'),
+          u_dropCenter: gl.getUniformLocation(prog, 'u_dropCenter'),
+          u_dropHalf: gl.getUniformLocation(prog, 'u_dropHalf'),
+          u_lift: gl.getUniformLocation(prog, 'u_lift'),
+          u_vel: gl.getUniformLocation(prog, 'u_vel'),
+          u_dark: gl.getUniformLocation(prog, 'u_dark')
+        };
+
+        texCanvas = document.createElement('canvas');
+        tex2d = texCanvas.getContext('2d');
+        glReady = true;
+        dockEl.classList.add('webgl-active');
+        return true;
+      }
+
+      function drawTabIcon2D(ctx, id, cx, cy, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 1.9;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (id === 'dump') {
+          // Microphone icon
+          ctx.beginPath();
+          ctx.roundRect(-3.5, -9, 7, 11.5, 3.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -1, 6.8, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, 5.8);
+          ctx.lineTo(0, 9.2);
+          ctx.moveTo(-3.2, 9.2);
+          ctx.lineTo(3.2, 9.2);
+          ctx.stroke();
+        } else if (id === 'triage') {
+          // Tray / Triage icon
+          ctx.beginPath();
+          ctx.roundRect(-8.5, -7.5, 17, 15, 3.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-4, 0);
+          ctx.lineTo(4, 0);
+          ctx.stroke();
+        } else if (id === 'focus') {
+          // Focus scope icon
+          ctx.beginPath();
+          ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Order / trend icon
+          ctx.beginPath();
+          ctx.moveTo(-8.5, 6);
+          ctx.lineTo(-2.5, 0);
+          ctx.lineTo(1.8, 3.5);
+          ctx.lineTo(8.5, -5.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(4.2, -5.5);
+          ctx.lineTo(8.5, -5.5);
+          ctx.lineTo(8.5, -1.2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      let lastTexSig = '';
+      function updateDockTexture(force) {
+        if (!glReady || !dockEl || !texCanvas || !tex2d) return;
+        const rect = dockEl.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 20) return;
+
+        const dpr = Math.min(2, window.devicePixelRatio || 2);
+        const cssW = rect.width + glOverscanX * 2;
+        const cssH = rect.height + glOverscanY * 2;
+        const activeIdx = Math.max(0, Math.min(3, dockDragging ? dockLastCross : TAB_ORDER.indexOf(state.tab)));
+        const dumpCount = (state.dump || []).length;
+        const todayCount = (state.today || []).length;
+        const isDark = state.theme === 'dark';
+
+        const sig = `${Math.round(cssW)}x${Math.round(cssH)}@${dpr}|${activeIdx}|${dumpCount}|${todayCount}|${isDark}`;
+        if (!force && sig === lastTexSig) return;
+        lastTexSig = sig;
+
+        const pxW = Math.round(cssW * dpr);
+        const pxH = Math.round(cssH * dpr);
+        if (dockGLCanvas.width !== pxW || dockGLCanvas.height !== pxH) {
+          dockGLCanvas.width = pxW;
+          dockGLCanvas.height = pxH;
+        }
+        if (texCanvas.width !== pxW || texCanvas.height !== pxH) {
+          texCanvas.width = pxW;
+          texCanvas.height = pxH;
+        }
+
+        const ctx = tex2d;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const x0 = glOverscanX;
+        const y0 = glOverscanY;
+        const dw = rect.width;
+        const dh = rect.height;
+        const dr = dh / 2;
+
+        // 1. Floating Dock Pill with lightweight multi-ring elevation shadow (zero CPU blur stall)
+        for (let s = 3; s >= 1; s--) {
+          ctx.beginPath();
+          ctx.roundRect(x0 - s * 1.2, y0 + s * 2.2, dw + s * 2.4, dh, dr + s);
+          ctx.fillStyle = isDark ? `rgba(0, 0, 0, ${0.14 / s})` : `rgba(15, 23, 42, ${0.045 / s})`;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.roundRect(x0, y0, dw, dh, dr);
+        ctx.fillStyle = isDark ? 'rgba(28, 30, 38, 0.92)' : 'rgba(255, 255, 255, 0.95)';
+        ctx.fill();
+
+        // Crisp pill border
+        ctx.beginPath();
+        ctx.roundRect(x0 + 0.5, y0 + 0.5, dw - 1, dh - 1, dr);
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 23, 42, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 2. Draw 4 tabs (icons + Chinese labels + badges)
+        const labels = ['倒空', '分流', '专注舱', '秩序'];
+        const innerW = dw - 12;
+        const tabW = innerW / 4;
+        const activeColor = isDark ? '#4DA3FF' : '#007AFF';
+        const idleColor = isDark ? '#E8EDF5' : '#111827';
+
+        for (let i = 0; i < 4; i++) {
+          const cx = x0 + 6 + (i + 0.5) * tabW;
+          const cy = y0 + dh / 2;
+          const col = i === activeIdx ? activeColor : idleColor;
+          drawTabIcon2D(ctx, TAB_ORDER[i], cx, cy - 8, col);
+
+          ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = col;
+          ctx.fillText(labels[i], cx, cy + 14.5);
+
+          const badgeVal = i === 0 ? dumpCount : (i === 2 ? todayCount : 0);
+          if (badgeVal > 0) {
+            const bx = cx + 16;
+            const by = cy - 16;
+            ctx.beginPath();
+            ctx.arc(bx, by, 8.5, 0, Math.PI * 2);
+            ctx.fillStyle = i === 0 ? '#007AFF' : '#10B981';
+            ctx.fill();
+            ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(String(badgeVal > 99 ? '99' : badgeVal), bx, by + 0.5);
+          }
+        }
+        ctx.restore();
+
+        // Upload to WebGL texture
+        const gl = glCtx;
+        gl.bindTexture(gl.TEXTURE_2D, glTex);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
+      }
+
+      function renderDockWebGL(liftFactor, stretchX, squishY) {
+        if (!glReady || !dockEl) return;
+        const rect = cachedDockRect;
+        if (rect.width < 40) return;
+
+        const cssW = rect.width + glOverscanX * 2;
+        const cssH = rect.height + glOverscanY * 2;
+        const innerW = rect.width - 12;
+        const tabW = innerW / 4;
+
+        const dropCx = (dockPos - 1.5) * tabW;
+        const dropHalfW = (tabW * 0.50) * (1 + 0.24 * liftFactor) * stretchX;
+        const dropHalfH = ((rect.height - 10) * 0.50) * (1 + 0.48 * liftFactor) * squishY;
+
+        const gl = glCtx;
+        gl.viewport(0, 0, dockGLCanvas.width, dockGLCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(glProg);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, glTex);
+        gl.uniform1i(glUniforms.u_tex, 0);
+        gl.uniform2f(glUniforms.u_res, cssW, cssH);
+        gl.uniform2f(glUniforms.u_dockHalf, rect.width * 0.5, rect.height * 0.5);
+        gl.uniform2f(glUniforms.u_dropCenter, dropCx, 0.0);
+        gl.uniform2f(glUniforms.u_dropHalf, dropHalfW, dropHalfH);
+        gl.uniform1f(glUniforms.u_lift, liftFactor);
+        gl.uniform1f(glUniforms.u_vel, dockVel);
+        gl.uniform1f(glUniforms.u_dark, state.theme === 'dark' ? 1.0 : 0.0);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      initDockWebGL();
 
       function applyDockTransform() {
-        if (!sliderEl) return;
+        if (!sliderEl || !dockEl) return;
         const pct = dockPos * 100;
         const liftFactor = Math.max(0, Math.min(1, (dockScale - 1) / 0.18));
         const speed = Math.min(18, Math.abs(dockVel));
-        const stretchX = 1 + speed * 0.016;
-        const squishY = 1 - speed * 0.006;
-        // Protrudes vertically above & below the tab bar just like iOS 26 Apple Music!
-        const sx = (1 + (dockScale - 1) * 1.12) * stretchX;
-        const sy = (1 + (dockScale - 1) * 1.65) * squishY;
+        const stretchX = 1 + speed * 0.015;
+        const squishY = 1 - speed * 0.005;
+        // Protrudes smoothly above & below the tab bar like iOS 26 Apple Music
+        const sx = (1 + (dockScale - 1) * 1.14) * stretchX;
+        const sy = (1 + (dockScale - 1) * 1.68) * squishY;
+        if (glReady) {
+          renderDockWebGL(liftFactor, stretchX, squishY);
+          return;
+        }
         sliderEl.style.transform = `translate3d(${pct.toFixed(3)}%, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
 
-        // Real-time crystal droplet lensing + rim chromatic refraction on icons underneath
+        // Dynamic diffuse reflection & caustic light angle shifts with drag velocity
+        const tiltShift = Math.max(-18, Math.min(18, dockVel * 2.1));
+        sliderEl.style.setProperty('--glint-x', `${(50 - tiltShift).toFixed(1)}%`);
+        sliderEl.style.setProperty('--caustic-x', `${(50 + tiltShift * 1.15).toFixed(1)}%`);
+
+        // Dual-Layer Optical Refraction Portal inside the water droplet
+        const innerW = Math.max(1, dockEl.clientWidth - 12);
+        const tabW = innerW / 4;
+        const dx = (dockPos - 1.5) * tabW;
+        const coreMag = 1 + 0.16 * liftFactor;
+        const rimMag = 1 + 0.36 * liftFactor;
+        const refractShift = Math.max(-4, Math.min(4, dockVel * 0.35)) * liftFactor;
+
+        if (worldCoreEl && lensCoreLayer) {
+          worldCoreEl.style.width = `${innerW.toFixed(2)}px`;
+          worldCoreEl.style.transform = `translate3d(-50%, -50%, 0) scale(${(coreMag / sx).toFixed(4)}, ${(coreMag / sy).toFixed(4)}) translate3d(${(-dx + refractShift).toFixed(2)}px, 0, 0)`;
+          lensCoreLayer.style.opacity = liftFactor > 0.02 ? Math.min(1, liftFactor * 1.35).toFixed(3) : '0';
+        }
+        if (worldRimEl && lensRimLayer) {
+          worldRimEl.style.width = `${innerW.toFixed(2)}px`;
+          worldRimEl.style.transform = `translate3d(-50%, -50%, 0) scale(${(rimMag / sx).toFixed(4)}, ${(rimMag / sy).toFixed(4)}) translate3d(${(-dx - refractShift * 1.5).toFixed(2)}px, 0, 0)`;
+          lensRimLayer.style.opacity = liftFactor > 0.04 ? Math.min(0.95, liftFactor * 1.15).toFixed(3) : '0';
+        }
+        if (lensDiffuseLayer) {
+          lensDiffuseLayer.style.opacity = liftFactor > 0.02 ? Math.min(1, liftFactor * 1.1).toFixed(3) : '0';
+        }
+
+        // Softly dim underlying icons strictly underneath the droplet center so only the refracted optical portal shows cleanly
         for (let i = 0; i < navItemEls.length; i++) {
-          const dist = i - dockPos;
-          const absD = Math.abs(dist);
-          const prox = Math.exp(-dist * dist * 3.6);
-          const rimZone = Math.exp(-Math.pow(absD - 0.56, 2) * 14) * liftFactor;
-          const mag = 1 + (0.03 + 0.14 * liftFactor) * prox;
-          const refractX = dist * Math.exp(-dist * dist * 2.6) * 6.5 * liftFactor;
-          navItemEls[i].style.transform = `translate3d(${refractX.toFixed(2)}px, 0, 0) scale(${mag.toFixed(4)})`;
-          if (rimZone > 0.12) {
-            const split = (rimZone * 1.8).toFixed(2);
-            navItemEls[i].style.filter = `drop-shadow(-${split}px 0 0 rgba(0, 145, 255, ${(rimZone * 0.55).toFixed(2)})) drop-shadow(${split}px 0 0 rgba(145, 95, 255, ${(rimZone * 0.42).toFixed(2)}))`;
-          } else {
-            navItemEls[i].style.filter = '';
-          }
+          const dist = Math.abs(i - dockPos);
+          const underDrop = Math.exp(-dist * dist * 5.2) * liftFactor;
+          navItemEls[i].style.opacity = (1 - underDrop * 0.72).toFixed(3);
+          navItemEls[i].style.transform = '';
+          navItemEls[i].style.filter = '';
         }
       }
 
@@ -2041,36 +2656,55 @@
         lastScrollY = y;
       }, { passive: true });
 
-      function tickDockSpring() {
+      let lastDockFrameT = 0;
+      let dragTargetPos = dockPos;
+
+      function tickDockSpring(now) {
         dockRaf = null;
-        const dt = 1 / 60;
-        if (!dockDragging) {
-          // Underdamped liquid-glass spring (slight organic Apple droplet bounce on settle)
-          const k = 360;
-          const c = 21;
-          const acc = (dockTarget - dockPos) * k - dockVel * c;
-          dockVel += acc * dt;
-          dockPos += dockVel * dt;
+        const tNow = now || performance.now();
+        const rawDt = lastDockFrameT ? (tNow - lastDockFrameT) / 1000 : (1 / 60);
+        lastDockFrameT = tNow;
+        // Clamp dt & sub-step for rock-solid 60Hz / 120Hz ProMotion stability
+        const clampedDt = Math.min(0.032, Math.max(0.004, rawDt));
+        const steps = clampedDt > 0.012 ? 2 : 1;
+        const dt = clampedDt / steps;
+
+        for (let s = 0; s < steps; s++) {
+          if (dockDragging) {
+            // Ultra-responsive critically-damped liquid tracking under finger (silky 120fps, zero jitter)
+            const fk = 980;
+            const fc = 56;
+            const acc = (dragTargetPos - dockPos) * fk - dockVel * fc;
+            dockVel += acc * dt;
+            dockPos += dockVel * dt;
+          } else {
+            // Organic Apple Liquid Glass underdamped settle spring
+            const k = 380;
+            const c = 22;
+            const acc = (dockTarget - dockPos) * k - dockVel * c;
+            dockVel += acc * dt;
+            dockPos += dockVel * dt;
+          }
+          const sk = 460;
+          const sc = 26;
+          const sAcc = (dockScaleTarget - dockScale) * sk - dockScaleVel * sc;
+          dockScaleVel += sAcc * dt;
+          dockScale += dockScaleVel * dt;
         }
-        // Spring-driven liquid inflation / deflation
-        const sk = 420;
-        const sc = 24;
-        const sAcc = (dockScaleTarget - dockScale) * sk - dockScaleVel * sc;
-        dockScaleVel += sAcc * dt;
-        dockScale += dockScaleVel * dt;
 
         applyDockTransform();
 
         const settled = !dockDragging
-          && Math.abs(dockTarget - dockPos) < 0.0012
+          && Math.abs(dockTarget - dockPos) < 0.001
           && Math.abs(dockVel) < 0.002
-          && Math.abs(dockScaleTarget - dockScale) < 0.0015
+          && Math.abs(dockScaleTarget - dockScale) < 0.0012
           && Math.abs(dockScaleVel) < 0.002;
         if (settled) {
           dockPos = dockTarget;
           dockVel = 0;
           dockScale = dockScaleTarget;
           dockScaleVel = 0;
+          lastDockFrameT = 0;
           if (sliderEl) sliderEl.classList.remove('lifted');
           applyDockTransform();
         } else {
@@ -2106,13 +2740,16 @@
         let downX = 0, lastX = 0, lastT = 0, moved = false, releaseVelTabs = 0;
 
         dockEl.addEventListener('pointerdown', (e) => {
+          refreshDockRect();
           dockDragging = true;
           moved = false;
           downX = lastX = e.clientX;
           lastT = performance.now();
+          lastDockFrameT = lastT;
           releaseVelTabs = 0;
+          dragTargetPos = dockPos;
           dockScaleTarget = 1.18;
-          if (sliderEl) sliderEl.classList.add('lifted');
+          if (!glReady && sliderEl) sliderEl.classList.add('lifted');
           dockLastCross = Math.round(Math.max(0, Math.min(3, dockPos)));
           try { dockEl.setPointerCapture(e.pointerId); } catch (err) {}
           startDockLoop();
@@ -2120,14 +2757,16 @@
 
         dockEl.addEventListener('pointermove', (e) => {
           if (!dockDragging) return;
-          const rect = dockEl.getBoundingClientRect();
+          const rect = cachedDockRect;
           const innerW = Math.max(1, rect.width - 12);
           const tabW = innerW / 4;
-          if (Math.abs(e.clientX - downX) > 6) moved = true;
+          if (Math.abs(e.clientX - downX) > 5) moved = true;
 
           const now = performance.now();
-          const dt = Math.max(1, now - lastT);
-          releaseVelTabs = ((e.clientX - lastX) / tabW) / (dt / 1000);
+          const dt = Math.max(4, now - lastT);
+          const instVel = ((e.clientX - lastX) / tabW) / (dt / 1000);
+          // Smooth exponential velocity filter so flick momentum feels silky
+          releaseVelTabs = releaseVelTabs * 0.45 + instVel * 0.55;
           lastX = e.clientX;
           lastT = now;
 
@@ -2137,16 +2776,18 @@
           if (rawIdx < 0) rawIdx = rubberbandDock(rawIdx);
           else if (rawIdx > 3) rawIdx = 3 + rubberbandDock(rawIdx - 3);
 
-          dockPos = rawIdx;
-          dockVel = Math.max(-14, Math.min(14, releaseVelTabs));
+          dragTargetPos = rawIdx;
 
           const nearest = Math.max(0, Math.min(3, Math.round(rawIdx)));
           if (nearest !== dockLastCross) {
             dockLastCross = nearest;
             feedback('tap');
-            document.querySelectorAll('.nav-item').forEach((btn, i) => {
-              btn.classList.toggle('active', i === nearest);
-            });
+            if (glReady) {
+              updateDockTexture(true);
+            } else {
+              navItemEls.forEach((btn, i) => btn.classList.toggle('active', i === nearest));
+              syncDockLensActive(nearest);
+            }
           }
           startDockLoop();
         });
@@ -2184,7 +2825,13 @@
           startDockLoop();
         }
         origRender(forceAnimate);
+        syncDockLensContent();
+        if (glReady) updateDockTexture(true);
+        applyDockTransform();
       };
+      window.addEventListener('resize', () => { refreshDockRect(); if (glReady) updateDockTexture(true); applyDockTransform(); }, { passive: true });
+      refreshDockRect();
+      syncDockLensContent();
       applyDockTransform();
 
       document.getElementById('live-pill').addEventListener('click', () => {
@@ -2198,6 +2845,7 @@
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
         syncTheme();
+        if (glReady) { updateDockTexture(true); applyDockTransform(); }
         feedback('tap');
       });
 
@@ -2240,6 +2888,18 @@
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
+      }
+      if (location.search.includes('demo_drag=1')) {
+        dockDragging = true;
+        dockPos = 1.56;
+        dockTarget = 1.56;
+        dockScale = 1.18;
+        dockScaleTarget = 1.18;
+        dockVel = 3.5;
+        dockLastCross = 2;
+        if (sliderEl) sliderEl.classList.add('lifted');
+        if (glReady) updateDockTexture(true);
+        applyDockTransform();
       }
     })();
   </script>
