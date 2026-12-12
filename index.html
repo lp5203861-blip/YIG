@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YIG" />
+  <meta name="theme-color" content="#F2F2F7" id="meta-theme-color" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>YIG · 一次一件事</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-base: #f2f2f7;
+      --bg-mesh-1: rgba(0, 122, 255, 0.12);
+      --bg-mesh-2: rgba(52, 199, 89, 0.11);
+      --bg-mesh-3: rgba(175, 82, 222, 0.06);
+      --glass-surface: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-dock: rgba(255, 255, 255, 0.78);
+      --glass-pill: rgba(120, 120, 128, 0.11);
+      --glass-pill-active: rgba(255, 255, 255, 0.96);
+      --rim-light: rgba(255, 255, 255, 0.92);
+      --border-hair: rgba(60, 60, 67, 0.11);
+      --border-sep: rgba(60, 60, 67, 0.09);
+      --ink-1: #1c1c1e;
+      --ink-2: #636366;
+      --ink-3: #8e8e93;
+      --blue: #007aff;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --mint: #248a5c;
+      --mint-bright: #34c759;
+      --mint-soft: rgba(52, 199, 89, 0.14);
+      --amber: #c97a00;
+      --amber-soft: rgba(255, 159, 10, 0.15);
+      --iris: #7c4dff;
+      --iris-soft: rgba(124, 77, 255, 0.12);
+      --shadow-card: 0 12px 36px -12px rgba(28, 28, 30, 0.11), 0 1px 3px rgba(28, 28, 30, 0.05);
+      --shadow-dock: 0 14px 40px -10px rgba(28, 28, 30, 0.16), 0 2px 6px rgba(28, 28, 30, 0.06);
+      --shadow-pill: 0 3px 10px -2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.05);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #000000;
+      --bg-mesh-1: rgba(10, 132, 255, 0.18);
+      --bg-mesh-2: rgba(48, 209, 88, 0.13);
+      --bg-mesh-3: rgba(191, 90, 242, 0.09);
+      --glass-surface: rgba(28, 28, 32, 0.68);
+      --glass-strong: rgba(36, 36, 42, 0.82);
+      --glass-dock: rgba(28, 28, 32, 0.76);
+      --glass-pill: rgba(118, 118, 128, 0.24);
+      --glass-pill-active: rgba(255, 255, 255, 0.16);
+      --rim-light: rgba(255, 255, 255, 0.2);
+      --border-hair: rgba(255, 255, 255, 0.11);
+      --border-sep: rgba(255, 255, 255, 0.08);
+      --ink-1: #f5f5f7;
+      --ink-2: #aeaeb2;
+      --ink-3: #8e8e93;
+      --blue: #0a84ff;
+      --blue-soft: rgba(10, 132, 255, 0.18);
+      --mint: #30d158;
+      --mint-bright: #30d158;
+      --mint-soft: rgba(48, 209, 88, 0.18);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --iris: #bf5af2;
+      --iris-soft: rgba(191, 90, 242, 0.18);
+      --shadow-card: 0 18px 48px -16px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-dock: 0 20px 48px -12px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.5);
+      --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--ink-1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+      transition: background-color 360ms var(--ease-spring), color 360ms var(--ease-spring);
+    }
+
+    /* Luminous iOS Atmospheric Refraction Backdrop */
+    .ios-atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(620px 440px at 18% -6%, var(--bg-mesh-1), transparent 68%),
+        radial-gradient(560px 460px at 88% 14%, var(--bg-mesh-2), transparent 70%),
+        radial-gradient(520px 420px at 50% 100%, var(--bg-mesh-3), transparent 70%);
+      transition: opacity 400ms var(--ease-spring);
+    }
+
+    /* True Liquid Glass Material */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-light);
+    }
+
+    .liquid-dock {
+      background: var(--glass-dock);
+      backdrop-filter: blur(34px) saturate(210%);
+      -webkit-backdrop-filter: blur(34px) saturate(210%);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-dock), inset 0 1px 0 var(--rim-light);
+    }
+
+    .ios-press {
+      transition: transform 110ms ease-out, opacity 160ms ease, background-color 200ms var(--ease-spring);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ios-press:active {
+      transform: scale(0.955);
+      opacity: 0.86;
+    }
+
+    .large-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* iOS Inset Grouped List */
+    .ios-list-row {
+      position: relative;
+    }
+    .ios-list-row + .ios-list-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 52px;
+      right: 16px;
+      height: 1px;
+      background: var(--border-sep);
+    }
+
+    /* View Transition */
+    .screen-in {
+      animation: screenIn 280ms var(--ease-spring) both;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.988); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Dissolve Noise */
+    .dissolve-away {
+      animation: dissolveNoise 380ms var(--ease-spring) forwards;
+      pointer-events: none;
+    }
+    @keyframes dissolveNoise {
+      0% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(0.92) translateY(-8px); filter: blur(10px); }
+    }
+
+    /* Triage 3D Stack */
+    .triage-top-card {
+      touch-action: none;
+      will-change: transform, opacity;
+      cursor: grab;
+    }
+    .triage-top-card:active { cursor: grabbing; }
+
+    /* Focus Aura */
+    .focus-aura {
+      transition: transform 600ms var(--ease-spring), opacity 600ms ease;
+    }
+    .focus-aura.running {
+      animation: calmBreath 5.6s ease-in-out infinite;
+    }
+    @keyframes calmBreath {
+      0%, 100% { transform: scale(0.97); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.78; }
+    }
+
+    /* iOS Bottom Sheet */
+    .ios-sheet-mask {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+    .ios-sheet-mask.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ios-sheet-body {
+      transform: translateY(100%);
+      transition: transform 360ms var(--ease-spring);
+    }
+    .ios-sheet-mask.open .ios-sheet-body {
+      transform: translateY(0);
+    }
+
+    /* Dynamic Island Style Toast */
+    .ios-toast {
+      transform: translate(-50%, -18px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 320ms var(--ease-spring), opacity 220ms ease;
+    }
+    .ios-toast.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* Scroll Area */
+    .app-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 120ms !important;
+      }
+      .focus-aura.running { animation: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .liquid-glass, .liquid-dock {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--bg-base) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ios-atmosphere" aria-hidden="true"></div>
+
+  <!-- Top Dynamic-Island-Inspired Toast -->
+  <div id="ios-toast" class="ios-toast fixed left-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 whitespace-nowrap shadow-xl" style="top: calc(var(--safe-top) + 12px); background: #1c1c1e; color: #f5f5f7; border: 1px solid rgba(255,255,255,0.14);" role="status" aria-live="polite">
+    <span id="toast-indicator" class="w-2 h-2 rounded-full" style="background: var(--mint-bright)"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Main iOS App Shell -->
+  <div class="relative z-10 min-h-[100dvh] max-w-[460px] mx-auto flex flex-col">
+    <!-- Top Status & Header Bar -->
+    <header class="px-5 flex items-end justify-between gap-3 shrink-0" style="padding-top: calc(var(--safe-top) + 18px); padding-bottom: 10px;">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="text-[11px] font-semibold tracking-[0.14em] uppercase" style="color: var(--ink-3)">YIG</span>
+          <span class="w-1 h-1 rounded-full" style="background: var(--ink-3); opacity: 0.45"></span>
+          <span id="header-date" class="text-[11px] font-medium" style="color: var(--ink-3)"></span>
+        </div>
+        <h1 id="header-title" class="large-title truncate">倒空大脑</h1>
+      </div>
+
+      <div class="flex items-center gap-2 pb-1 shrink-0">
+        <button id="btn-sound" type="button" class="ios-press liquid-glass w-10 h-10 rounded-full flex items-center justify-center" aria-label="切换提示音" title="切换提示音">
+          <svg id="svg-sound-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink-2)">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="svg-sound-off" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink-3)">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-theme" type="button" class="ios-press liquid-glass w-10 h-10 rounded-full flex items-center justify-center" aria-label="切换浅色或深色外观" title="切换外观">
+          <svg id="svg-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink-2)">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="svg-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink-2)">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Screen Content -->
+    <main id="screen-stage" class="app-scroll flex-1 overflow-y-auto px-5 pt-2" style="padding-bottom: calc(var(--safe-bottom) + 178px);"></main>
+
+    <!-- Floating Quick Composer (Only shown on Dump tab, anchored above Tab Bar in iPhone thumb zone) -->
+    <div id="dump-composer-wrap" class="fixed left-1/2 -translate-x-1/2 w-full max-w-[460px] px-4 z-30 transition-all duration-200" style="bottom: calc(var(--safe-bottom) + 90px);">
+      <form id="dump-form" class="liquid-dock rounded-[26px] p-2 pl-3.5 flex items-center gap-2">
+        <button id="btn-kind-toggle" type="button" class="ios-press h-9 px-3 rounded-full text-xs font-semibold shrink-0 flex items-center gap-1" style="background: var(--blue-soft); color: var(--blue)">
+          <span id="kind-label">事项</span>
+        </button>
+        <input id="dump-input" type="text" autocomplete="off" placeholder="脑子里正转着什么？直接写下…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder:opacity-55" style="color: var(--ink-1)" />
+        <button type="submit" class="ios-press w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background: var(--blue); color: #ffffff" aria-label="存入暂存池">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- iOS 26 Floating Liquid Glass Bottom Tab Bar -->
+    <nav class="fixed left-1/2 -translate-x-1/2 w-full max-w-[460px] px-4 z-40" style="bottom: calc(var(--safe-bottom) + 16px);" aria-label="底部主导航">
+      <div class="liquid-dock rounded-full p-1.5 grid grid-cols-4 gap-1">
+        <button type="button" data-tab="dump" class="tab-btn ios-press relative h-[54px] rounded-full flex flex-col items-center justify-center gap-0.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M5 17v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1"></path>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-tight">倒空</span>
+          <span id="tab-badge-dump" class="hidden absolute top-1.5 right-4 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-bold tabular flex items-center justify-center" style="background: var(--blue); color: #fff"></span>
+        </button>
+
+        <button type="button" data-tab="triage" class="tab-btn ios-press relative h-[54px] rounded-full flex flex-col items-center justify-center gap-0.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="5" width="16" height="14" rx="3.5"></rect><path d="M9 12h6"></path>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-tight">分流</span>
+        </button>
+
+        <button type="button" data-tab="focus" class="tab-btn ios-press relative h-[54px] rounded-full flex flex-col items-center justify-center gap-0.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-tight">此刻</span>
+          <span id="tab-badge-today" class="hidden absolute top-1.5 right-4 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-bold tabular flex items-center justify-center" style="background: var(--mint-bright); color: #052010"></span>
+        </button>
+
+        <button type="button" data-tab="order" class="tab-btn ios-press relative h-[54px] rounded-full flex flex-col items-center justify-center gap-0.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-tight">秩序</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Native iOS Bottom Sheet for Guilt-Free Closure -->
+  <div id="closure-sheet" class="ios-sheet-mask fixed inset-0 z-50 flex items-end justify-center" style="background: rgba(0,0,0,0.38); backdrop-filter: blur(6px);">
+    <div class="ios-sheet-body liquid-dock w-full max-w-[460px] rounded-t-[34px] px-6 pt-3" style="padding-bottom: calc(var(--safe-bottom) + 24px);">
+      <div class="w-10 h-1 rounded-full mx-auto mb-5" style="background: var(--ink-3); opacity: 0.35"></div>
+      <h2 class="text-xl font-bold tracking-tight mb-2">温柔结案 · 结束今天</h2>
+      <p id="sheet-summary" class="text-[15px] leading-relaxed mb-4" style="color: var(--ink-2)"></p>
+      <p class="text-xs leading-relaxed rounded-2xl p-3.5 mb-6" style="background: var(--glass-pill); color: var(--ink-2)">
+        没有红色逾期，也没有完成率打分。没做完的事项会静默退回冷冻库，把大脑缓存彻底释放，安心睡觉。
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-sheet-cancel" type="button" class="ios-press h-12 rounded-2xl text-[15px] font-semibold" style="background: var(--glass-pill); color: var(--ink-1)">再等等</button>
+        <button id="btn-sheet-confirm" type="button" class="ios-press h-12 rounded-2xl text-[15px] font-semibold" style="background: var(--mint-bright); color: #052010">确认结案</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'yig_ios_state_v1';
+      const MAX_TODAY = 3;
+
+      const defaultState = {
+        theme: 'light',
+        sound: true,
+        tab: 'dump',
+        inputKind: 'task',
+        energy: 'normal',
+        focusMode: 'work',
+        restTitle: '专心运动 30 分钟，不看手机',
+        microStep: '',
+        activeIndex: 0,
+        freezeOpen: false,
+        dump: [
+          { id: 'y1', text: '回掉昨天一直没回的那条工作消息', kind: 'task', at: Date.now() - 3600000 },
+          { id: 'y2', text: '攻克 RingBuffer 头尾指针的边界条件', kind: 'task', at: Date.now() - 2400000 },
+          { id: 'y3', text: '刚才那句让人不舒服的话一直在脑子里转', kind: 'noise', at: Date.now() - 1200000 },
+          { id: 'y4', text: '晚上专心吃顿好的，不刷工作群', kind: 'task', at: Date.now() - 600000 }
+        ],
+        today: [
+          { id: 't1', text: '把当前最卡壳的一件小事拆出第一步', kind: 'task', at: Date.now() - 400000 }
+        ],
+        freeze: [],
+        done: [],
+        releasedNoise: 0,
+        focusSecondsTotal: 0
+      };
+
+      let state = loadState();
+      let timerId = null;
+      let timerRunning = false;
+      let sessionSec = 0;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? Object.assign(clone(defaultState), JSON.parse(raw)) : clone(defaultState);
+        } catch (e) {
+          return clone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function uid() { return 'y-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function fmtTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function fmtClock(ts) {
+        const d = new Date(ts);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function fmtDateLabel() {
+        const d = new Date();
+        const weeks = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        return `${d.getMonth() + 1}月${d.getDate()}日 · ${weeks[d.getDay()]}`;
+      }
+
+      function hapticAndSound(kind) {
+        try { if (navigator.vibrate) navigator.vibrate(kind === 'done' ? [12, 30, 16] : 8); } catch (e) {}
+        if (!state.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (kind === 'tap') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(380, now + 0.035);
+            gain.gain.setValueAtTime(0.028, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.start(now); osc.stop(now + 0.045);
+          } else if (kind === 'done') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.075);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now); osc.stop(now + 0.3);
+          } else if (kind === 'release') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(210, now + 0.16);
+            gain.gain.setValueAtTime(0.03, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now); osc.stop(now + 0.19);
+          }
+        } catch (e) {}
+      }
+
+      function toast(msg, dotColor) {
+        const box = document.getElementById('ios-toast');
+        const txt = document.getElementById('toast-msg');
+        const dot = document.getElementById('toast-indicator');
+        if (!box || !txt || !dot) return;
+        txt.textContent = msg;
+        dot.style.background = dotColor || 'var(--mint-bright)';
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2100);
+      }
+
+      function syncTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#000000' : '#F2F2F7');
+        document.getElementById('svg-moon').classList.toggle('hidden', state.theme === 'dark');
+        document.getElementById('svg-sun').classList.toggle('hidden', state.theme === 'light');
+      }
+
+      function syncSound() {
+        document.getElementById('svg-sound-on').classList.toggle('hidden', !state.sound);
+        document.getElementById('svg-sound-off').classList.toggle('hidden', state.sound);
+      }
+
+      function syncComposerKind() {
+        const btn = document.getElementById('btn-kind-toggle');
+        const lbl = document.getElementById('kind-label');
+        if (!btn || !lbl) return;
+        const isNoise = state.inputKind === 'noise';
+        lbl.textContent = isNoise ? '杂念' : '事项';
+        btn.style.background = isNoise ? 'var(--iris-soft)' : 'var(--blue-soft)';
+        btn.style.color = isNoise ? 'var(--iris)' : 'var(--blue)';
+      }
+
+      function syncChrome() {
+        const titles = { dump: '倒空大脑', triage: '直觉分流', focus: '此刻一事', order: '今日秩序' };
+        document.getElementById('header-title').textContent = titles[state.tab] || 'YIG';
+        document.getElementById('header-date').textContent = fmtDateLabel();
+
+        const composer = document.getElementById('dump-composer-wrap');
+        if (composer) {
+          composer.classList.toggle('hidden', state.tab !== 'dump');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === state.tab;
+          btn.style.background = active ? 'var(--glass-pill-active)' : 'transparent';
+          btn.style.color = active ? 'var(--blue)' : 'var(--ink-3)';
+          btn.style.boxShadow = active ? 'var(--shadow-pill)' : 'none';
+        });
+
+        const bDump = document.getElementById('tab-badge-dump');
+        if (bDump) {
+          bDump.textContent = String(state.dump.length);
+          bDump.classList.toggle('hidden', state.dump.length === 0);
+        }
+        const bToday = document.getElementById('tab-badge-today');
+        if (bToday) {
+          bToday.textContent = String(state.today.length);
+          bToday.classList.toggle('hidden', state.today.length === 0);
+        }
+        syncComposerKind();
+      }
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        timerRunning = false;
+      }
+
+      function toggleTimer() {
+        if (timerRunning) {
+          stopTimer();
+          hapticAndSound('tap');
+          updateTimerVisuals();
+        } else {
+          timerRunning = true;
+          hapticAndSound('tap');
+          timerId = setInterval(() => {
+            sessionSec += 1;
+            state.focusSecondsTotal += 1;
+            if (sessionSec % 5 === 0) saveState();
+            updateTimerVisuals();
+          }, 1000);
+          updateTimerVisuals();
+        }
+      }
+
+      function updateTimerVisuals() {
+        const readout = document.getElementById('timer-readout');
+        const ring = document.getElementById('timer-ring');
+        const aura = document.getElementById('focus-aura');
+        const lbl = document.getElementById('toggle-btn-label');
+        const pIcon = document.getElementById('icon-play');
+        const sIcon = document.getElementById('icon-pause');
+        if (readout) readout.textContent = fmtTimer(sessionSec);
+        if (ring) {
+          const c = 2 * Math.PI * 66;
+          ring.style.strokeDashoffset = String(c * (1 - ((sessionSec % 1500) / 1500)));
+        }
+        if (aura) aura.classList.toggle('running', timerRunning);
+        if (lbl) lbl.textContent = timerRunning ? '暂停' : (sessionSec > 0 ? '继续' : '开始');
+        if (pIcon && sIcon) {
+          pIcon.classList.toggle('hidden', timerRunning);
+          sIcon.classList.toggle('hidden', !timerRunning);
+        }
+      }
+
+      // ==================== RENDER SCREENS ====================
+      function render() {
+        syncChrome();
+        const stage = document.getElementById('screen-stage');
+        if (!stage) return;
+        if (state.tab === 'dump') renderDump(stage);
+        else if (state.tab === 'triage') renderTriage(stage);
+        else if (state.tab === 'focus') renderFocus(stage);
+        else if (state.tab === 'order') renderOrder(stage);
+      }
+
+      // 1. DUMP SCREEN
+      function renderDump(stage) {
+        const rows = state.dump.map((item) => {
+          const isNoise = item.kind === 'noise';
+          return `
+            <div data-row-id="${esc(item.id)}" class="ios-list-row flex items-center gap-3 px-4 py-3.5">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style="background: ${isNoise ? 'var(--iris-soft)' : 'var(--blue-soft)'}; color: ${isNoise ? 'var(--iris)' : 'var(--blue)'}">
+                ${isNoise
+                  ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>`
+                  : `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>`}
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[15px] leading-snug break-words" style="color: var(--ink-1)">${esc(item.text)}</p>
+                <p class="text-[12px] mt-0.5" style="color: var(--ink-3)">${isNoise ? '情绪杂念 · 放下即释放' : '后台待分流'}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${isNoise
+                  ? `<button type="button" data-act="release" data-id="${esc(item.id)}" class="ios-press h-8 px-3 rounded-full text-xs font-semibold" style="background: var(--iris-soft); color: var(--iris)">放下</button>`
+                  : ''}
+                <button type="button" data-act="remove" data-id="${esc(item.id)}" class="ios-press w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--ink-3)" aria-label="删除">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="screen-in flex flex-col gap-4">
+            <p class="text-[14px] leading-relaxed" style="color: var(--ink-2)">
+              不分类、不设截止日。先把挂在脑子后台的待办和情绪倒进这里，释放隐形耗电。
+            </p>
+
+            ${state.dump.length > 0
+              ? `<div class="liquid-glass rounded-[26px] overflow-hidden">
+                   <div class="px-4 py-3 flex items-center justify-between" style="border-bottom: 1px solid var(--border-sep)">
+                     <span class="text-xs font-semibold tabular" style="color: var(--ink-3)">后台缓存 · ${state.dump.length} 项</span>
+                     <button id="btn-jump-triage" type="button" class="ios-press text-xs font-semibold flex items-center gap-1" style="color: var(--blue)">
+                       <span>去分流</span>
+                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+                     </button>
+                   </div>
+                   <div id="dump-list-box">${rows}</div>
+                 </div>`
+              : `<div class="liquid-glass rounded-[28px] py-12 px-6 text-center">
+                   <div class="w-12 h-12 rounded-full mx-auto mb-3.5 flex items-center justify-center" style="background: var(--mint-soft); color: var(--mint)">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                   </div>
+                   <p class="text-[16px] font-semibold mb-1">大脑缓存已清空</p>
+                   <p class="text-[13px] mb-5" style="color: var(--ink-2)">没有挂在后台消耗电量的杂事了。</p>
+                   <button id="btn-empty-focus" type="button" class="ios-press h-11 px-5 rounded-full text-sm font-semibold" style="background: var(--blue); color: #fff">进入「此刻」专注</button>
+                 </div>`
+            }
+          </div>
+        `;
+
+        const jump = document.getElementById('btn-jump-triage');
+        if (jump) jump.addEventListener('click', () => { state.tab = 'triage'; saveState(); hapticAndSound('tap'); render(); });
+
+        const emptyFocus = document.getElementById('btn-empty-focus');
+        if (emptyFocus) emptyFocus.addEventListener('click', () => { state.tab = 'focus'; saveState(); hapticAndSound('tap'); render(); });
+
+        const listBox = document.getElementById('dump-list-box');
+        if (listBox) {
+          listBox.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-act]');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            const act = btn.dataset.act;
+            const row = listBox.querySelector(`[data-row-id="${CSS.escape(id)}"]`);
+            if (act === 'release') {
+              hapticAndSound('release');
+              if (row) row.classList.add('dissolve-away');
+              setTimeout(() => {
+                state.dump = state.dump.filter((x) => x.id !== id);
+                state.releasedNoise += 1;
+                saveState();
+                toast('杂念已释放，后台耗电减少', 'var(--iris)');
+                render();
+              }, 340);
+            } else {
+              hapticAndSound('tap');
+              state.dump = state.dump.filter((x) => x.id !== id);
+              saveState();
+              render();
+            }
+          });
+        }
+      }
+
+      // 2. TRIAGE SCREEN (3D Depth iOS Card Stack + Real Fluid Drag)
+      function renderTriage(stage) {
+        const top = state.dump[0] || null;
+        const next = state.dump[1] || null;
+        const isFull = state.today.length >= MAX_TODAY;
+        const isNoise = top && top.kind === 'noise';
+
+        const freezeRows = state.freeze.length === 0
+          ? `<p class="text-[13px] py-3 px-4" style="color: var(--ink-3)">80% 非当下的事都可以安心放这里，彻底不占注意力。</p>`
+          : state.freeze.map((item) => `
+              <div class="ios-list-row flex items-center justify-between gap-3 px-4 py-3">
+                <span class="text-[14px] truncate" style="color: var(--ink-2)">${esc(item.text)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-f-act="thaw" data-id="${esc(item.id)}" class="ios-press h-8 px-3 rounded-full text-xs font-semibold" style="background: var(--blue-soft); color: var(--blue)">取回</button>
+                  <button type="button" data-f-act="del" data-id="${esc(item.id)}" class="ios-press w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--ink-3)" aria-label="删除">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            `).join('');
+
+        stage.innerHTML = `
+          <div class="screen-in flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <p class="text-[14px]" style="color: var(--ink-2)">左滑冷冻隐藏 · 右滑加入今日</p>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold tabular" style="background: ${isFull ? 'var(--amber-soft)' : 'var(--glass-pill)'}; color: ${isFull ? 'var(--amber)' : 'var(--ink-1)'}">
+                今日 ${state.today.length} / ${MAX_TODAY}
+              </span>
+            </div>
+
+            ${top
+              ? `<div class="relative h-[268px] flex items-center justify-center select-none">
+                   ${next
+                     ? `<div id="triage-under-card" class="liquid-glass absolute inset-x-3 h-[236px] rounded-[32px] p-7 flex flex-col items-center justify-center text-center pointer-events-none" style="transform: translateY(14px) scale(0.94); opacity: 0.55; transition: transform 300ms var(--ease-spring), opacity 300ms ease;">
+                          <p class="text-[16px] font-medium line-clamp-2" style="color: var(--ink-2)">${esc(next.text)}</p>
+                        </div>`
+                     : ''}
+
+                   <div id="triage-top-card" class="triage-top-card liquid-glass relative w-full h-[242px] rounded-[32px] p-7 flex flex-col items-center justify-between text-center">
+                     <div class="w-full flex items-center justify-between">
+                       <span id="badge-left" class="text-xs font-semibold px-2.5 py-1 rounded-full opacity-0 transition-opacity" style="background: var(--glass-pill); color: var(--ink-2)">以后再说</span>
+                       <span class="text-[11px] font-semibold tabular" style="color: ${isNoise ? 'var(--iris)' : 'var(--ink-3)'}">${isNoise ? '情绪杂念' : '剩余 ' + state.dump.length + ' 项'}</span>
+                       <span id="badge-right" class="text-xs font-semibold px-2.5 py-1 rounded-full opacity-0 transition-opacity" style="background: var(--mint-soft); color: var(--mint)">${isFull ? '今日已满' : '今日必做'}</span>
+                     </div>
+
+                     <p class="text-[20px] font-semibold leading-snug tracking-tight px-1 break-words" style="color: var(--ink-1)">${esc(top.text)}</p>
+
+                     <p class="text-[12px]" style="color: var(--ink-3)">左右轻滑卡片，或点按下方按钮</p>
+                   </div>
+                 </div>
+
+                 <!-- Tactile Circular iOS Action Dock -->
+                 <div class="flex items-center justify-center gap-5 pt-1">
+                   <button id="btn-act-freeze" type="button" class="ios-press liquid-glass w-14 h-14 rounded-full flex items-center justify-center" style="color: var(--ink-2)" aria-label="移入冷冻库" title="移入冷冻库">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20m-4.5-4.5L12 13l4.5 4.5m-9-11L12 11l4.5-4.5"/></svg>
+                   </button>
+                   ${isNoise
+                     ? `<button id="btn-act-release" type="button" class="ios-press h-12 px-5 rounded-full text-sm font-semibold" style="background: var(--iris-soft); color: var(--iris)">直接放下</button>`
+                     : ''}
+                   <button id="btn-act-today" type="button" class="ios-press w-14 h-14 rounded-full flex items-center justify-center shadow-lg" style="${isFull ? 'background: var(--glass-pill); color: var(--ink-3);' : 'background: var(--mint-bright); color: #052010;'}" aria-label="加入今日" title="加入今日">
+                     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                   </button>
+                 </div>`
+              : `<div class="liquid-glass rounded-[30px] py-12 px-6 text-center">
+                   <p class="text-[17px] font-semibold mb-1.5">所有事项已分流完毕</p>
+                   <p class="text-[13px] mb-6" style="color: var(--ink-2)">今日只留了 ${state.today.length} 件，其余杂事已安全藏起。</p>
+                   <button id="btn-triage-focus" type="button" class="ios-press h-12 px-6 rounded-full text-[15px] font-semibold" style="background: var(--blue); color: #fff">开始做第一件事</button>
+                 </div>`
+            }
+
+            <!-- Collapsible Freeze Pool -->
+            <div class="liquid-glass rounded-[24px] overflow-hidden mt-1">
+              <button id="btn-freeze-toggle" type="button" class="ios-press w-full px-4 py-3.5 flex items-center justify-between text-left">
+                <span class="text-[14px] font-medium" style="color: var(--ink-2)">冷冻库 · 已隐藏 ${state.freeze.length} 项</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--ink-3); transform: rotate(${state.freezeOpen ? '180deg' : '0deg'}); transition: transform 240ms var(--ease-spring)"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="freeze-list-box" class="${state.freezeOpen ? '' : 'hidden'}" style="border-top: 1px solid var(--border-sep)">
+                ${freezeRows}
+              </div>
+            </div>
+          </div>
+        `;
+
+        function commit(dir) {
+          if (!state.dump.length) return;
+          if (dir === 'today' && state.today.length >= MAX_TODAY) {
+            hapticAndSound('tap');
+            toast('今日已满 3 件，先专注完成手头的事', 'var(--amber)');
+            return;
+          }
+          const item = state.dump.shift();
+          if (dir === 'today') {
+            state.today.push(item);
+            hapticAndSound('done');
+            toast(`已加入今日（${state.today.length}/${MAX_TODAY}）`, 'var(--mint-bright)');
+          } else if (dir === 'freeze') {
+            state.freeze.unshift(item);
+            hapticAndSound('tap');
+            toast('已移入冷冻库，不再占注意力', 'var(--ink-3)');
+          } else {
+            state.releasedNoise += 1;
+            hapticAndSound('release');
+            toast('情绪杂念已放下', 'var(--iris)');
+          }
+          saveState();
+          render();
+        }
+
+        const bf = document.getElementById('btn-act-freeze');
+        const bt = document.getElementById('btn-act-today');
+        const br = document.getElementById('btn-act-release');
+        const btf = document.getElementById('btn-triage-focus');
+        const bft = document.getElementById('btn-freeze-toggle');
+        if (bf) bf.addEventListener('click', () => commit('freeze'));
+        if (bt) bt.addEventListener('click', () => commit('today'));
+        if (br) br.addEventListener('click', () => commit('release'));
+        if (btf) btf.addEventListener('click', () => { state.tab = 'focus'; saveState(); hapticAndSound('tap'); render(); });
+        if (bft) bft.addEventListener('click', () => { state.freezeOpen = !state.freezeOpen; saveState(); hapticAndSound('tap'); render(); });
+
+        const fBox = document.getElementById('freeze-list-box');
+        if (fBox) {
+          fBox.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-f-act]');
+            if (!btn) return;
+            const idx = state.freeze.findIndex((x) => x.id === btn.dataset.id);
+            if (idx === -1) return;
+            const [item] = state.freeze.splice(idx, 1);
+            if (btn.dataset.fAct === 'thaw') {
+              state.dump.unshift(item);
+              toast('已取回分流队列', 'var(--blue)');
+            } else {
+              toast('已从冷冻库移除', 'var(--ink-3)');
+            }
+            hapticAndSound('tap');
+            saveState();
+            render();
+          });
+        }
+
+        // Apple Fluid 1:1 Pointer Drag + Momentum Projection
+        const card = document.getElementById('triage-top-card');
+        const under = document.getElementById('triage-under-card');
+        const bLeft = document.getElementById('badge-left');
+        const bRight = document.getElementById('badge-right');
+
+        if (card) {
+          let drag = false, sx = 0, cx = 0, lx = 0, lt = 0, vx = 0;
+          const project = (v, d = 0.994) => (v / 1000) * d / (1 - d);
+          const rubber = (over, dim = 240, c = 0.42) => (over * dim * c) / (dim + c * Math.abs(over));
+
+          card.addEventListener('pointerdown', (e) => {
+            drag = true; sx = lx = e.clientX; lt = performance.now(); vx = 0;
+            card.style.transition = 'none';
+            card.setPointerCapture(e.pointerId);
+          });
+
+          card.addEventListener('pointermove', (e) => {
+            if (!drag) return;
+            const now = performance.now();
+            const dt = Math.max(1, now - lt);
+            const raw = e.clientX - sx;
+            vx = ((e.clientX - lx) / dt) * 1000;
+            lx = e.clientX; lt = now;
+            cx = (raw > 0 && isFull) ? rubber(raw) : raw;
+            const rot = Math.max(-11, Math.min(11, cx * 0.05));
+            const progress = Math.min(1, Math.abs(cx) / 130);
+            card.style.transform = `translate3d(${cx}px, ${Math.abs(cx) * 0.04}px, 0) rotate(${rot}deg)`;
+            if (under) {
+              under.style.transform = `translateY(${14 - progress * 14}px) scale(${0.94 + progress * 0.06})`;
+              under.style.opacity = String(0.55 + progress * 0.45);
+            }
+            if (bLeft && bRight) {
+              bLeft.style.opacity = cx < -20 ? String(Math.min(1, Math.abs(cx) / 80)) : '0';
+              bRight.style.opacity = cx > 20 ? String(Math.min(1, cx / 80)) : '0';
+            }
+          });
+
+          const release = () => {
+            if (!drag) return;
+            drag = false;
+            const proj = cx + project(vx, 0.992);
+            if (proj < -105) {
+              card.style.transition = 'transform 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease';
+              card.style.transform = 'translate3d(-380px, 24px, 0) rotate(-14deg)';
+              card.style.opacity = '0';
+              setTimeout(() => commit('freeze'), 190);
+            } else if (proj > 105 && !isFull) {
+              card.style.transition = 'transform 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease';
+              card.style.transform = 'translate3d(380px, 24px, 0) rotate(14deg)';
+              card.style.opacity = '0';
+              setTimeout(() => commit('today'), 190);
+            } else {
+              if (proj > 105 && isFull) toast('今日已满 3 件，先完成手头的事', 'var(--amber)');
+              card.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)';
+              card.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+              if (under) {
+                under.style.transform = 'translateY(14px) scale(0.94)';
+                under.style.opacity = '0.55';
+              }
+              if (bLeft) bLeft.style.opacity = '0';
+              if (bRight) bRight.style.opacity = '0';
+            }
+            cx = 0;
+          };
+
+          card.addEventListener('pointerup', release);
+          card.addEventListener('pointercancel', release);
+        }
+      }
+
+      // 3. FOCUS SCREEN (Single-Thread Zen Pod)
+      function renderFocus(stage) {
+        if (state.activeIndex >= state.today.length) state.activeIndex = 0;
+        const current = state.today[state.activeIndex] || null;
+        const isRest = state.focusMode === 'rest';
+        const c = 2 * Math.PI * 66;
+        const dashOffset = c * (1 - ((sessionSec % 1500) / 1500));
+
+        const title = isRest
+          ? state.restTitle
+          : (state.energy === 'low' && state.microStep.trim() ? state.microStep.trim() : (current ? current.text : ''));
+
+        stage.innerHTML = `
+          <div class="screen-in flex flex-col gap-4">
+            <!-- iOS Segmented Mode Switcher -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="p-1 rounded-full inline-flex items-center gap-0.5" style="background: var(--glass-pill)">
+                <button type="button" data-fm="work" class="fm-btn ios-press h-8 px-4 rounded-full text-xs font-semibold" style="${!isRest ? 'background: var(--glass-pill-active); color: var(--ink-1); box-shadow: var(--shadow-pill);' : 'color: var(--ink-2);'}">专注</button>
+                <button type="button" data-fm="rest" class="fm-btn ios-press h-8 px-4 rounded-full text-xs font-semibold" style="${isRest ? 'background: var(--glass-pill-active); color: var(--mint); box-shadow: var(--shadow-pill);' : 'color: var(--ink-2);'}">安心玩</button>
+              </div>
+
+              ${!isRest
+                ? `<div class="p-1 rounded-full inline-flex items-center gap-0.5" style="background: var(--glass-pill)">
+                     ${[['high', '高能'], ['normal', '常规'], ['low', '低电']].map(([k, l]) => `
+                       <button type="button" data-en="${k}" class="en-btn ios-press h-8 px-3 rounded-full text-xs font-semibold" style="${state.energy === k ? (k === 'low' ? 'background: var(--amber-soft); color: var(--amber);' : 'background: var(--glass-pill-active); color: var(--ink-1); box-shadow: var(--shadow-pill);') : 'color: var(--ink-2);'}">${l}</button>
+                     `).join('')}
+                   </div>`
+                : ''}
+            </div>
+
+            <!-- Main Single-Task Glass Canvas -->
+            <div class="liquid-glass rounded-[34px] px-6 py-7 text-center overflow-hidden">
+              ${isRest || current
+                ? `
+                  <p class="text-[11px] font-semibold tracking-[0.12em] uppercase mb-2.5" style="color: ${isRest ? 'var(--mint)' : 'var(--blue)'}">
+                    ${isRest ? 'GUILT-FREE REST · 好好玩也是秩序' : 'ONE THING · 一次只做一件事'}
+                  </p>
+
+                  <h2 class="text-[21px] font-bold tracking-tight leading-snug break-words mb-1.5" style="color: var(--ink-1)">${esc(title)}</h2>
+
+                  ${!isRest && state.energy === 'low' && state.microStep.trim() && current
+                    ? `<p class="text-xs mb-3" style="color: var(--ink-3)">原事项：${esc(current.text)}</p>`
+                    : `<p class="text-[13px] mb-3" style="color: var(--ink-2)">${isRest ? '放下工作内疚，专心享受此刻。' : (state.energy === 'low' ? '把动作缩到 2 分钟内，先启动再完美。' : '其余所有事已隐藏，只看眼前这一格。')}</p>`}
+
+                  ${!isRest && state.energy === 'low'
+                    ? `<div class="rounded-2xl px-3.5 py-2.5 mb-4 text-left" style="background: var(--amber-soft)">
+                         <input id="micro-input" type="text" value="${esc(state.microStep)}" placeholder="写下 2 分钟最小第一步（如：只打开文件）" class="w-full bg-transparent outline-none text-[14px]" style="color: var(--ink-1)" />
+                       </div>`
+                    : ''}
+
+                  ${isRest
+                    ? `<div class="flex flex-wrap items-center justify-center gap-1.5 mb-4">
+                         ${['专心运动 30 分钟，不看手机', '好好看一场电影', '专心吃顿热乎饭', '听 15 分钟音乐'].map((p) => `
+                           <button type="button" data-rp="${esc(p)}" class="rp-btn ios-press px-3 py-1.5 rounded-full text-xs font-medium" style="${state.restTitle === p ? 'background: var(--mint-soft); color: var(--mint);' : 'background: var(--glass-pill); color: var(--ink-2);'}">${esc(p)}</button>
+                         `).join('')}
+                       </div>`
+                    : ''}
+
+                  <!-- Luminous Concentric Ring Timer -->
+                  <div class="relative w-44 h-44 mx-auto my-4 flex items-center justify-center">
+                    <div id="focus-aura" class="focus-aura ${timerRunning ? 'running' : ''} absolute inset-3 rounded-full pointer-events-none" style="background: radial-gradient(circle, ${isRest ? 'var(--mint-soft)' : 'var(--blue-soft)'} 0%, transparent 72%);"></div>
+                    <svg class="w-44 h-44 -rotate-90 relative z-10" viewBox="0 0 160 160" aria-hidden="true">
+                      <circle cx="80" cy="80" r="66" fill="none" stroke="var(--border-hair)" stroke-width="4.5"></circle>
+                      <circle id="timer-ring" cx="80" cy="80" r="66" fill="none" stroke="${isRest ? 'var(--mint-bright)' : 'var(--blue)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 450ms var(--ease-spring)"></circle>
+                    </svg>
+                    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center">
+                      <span id="timer-readout" class="text-[36px] font-bold tracking-tight tabular">${fmtTimer(sessionSec)}</span>
+                      <span class="text-[11px] font-medium" style="color: var(--ink-3)">正向计时</span>
+                    </div>
+                  </div>
+
+                  <!-- Primary Pill Controls -->
+                  <div class="grid grid-cols-2 gap-3 mt-5">
+                    <button id="btn-timer-toggle" type="button" class="ios-press h-12 rounded-full text-[15px] font-semibold flex items-center justify-center gap-2" style="background: var(--glass-pill); color: var(--ink-1)">
+                      <svg id="icon-play" class="${timerRunning ? 'hidden' : ''}" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <svg id="icon-pause" class="${timerRunning ? '' : 'hidden'}" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                      <span id="toggle-btn-label">${timerRunning ? '暂停' : (sessionSec > 0 ? '继续' : '开始')}</span>
+                    </button>
+                    <button id="btn-task-done" type="button" class="ios-press h-12 rounded-full text-[15px] font-semibold flex items-center justify-center gap-1.5 shadow-md" style="background: ${isRest ? 'var(--mint-bright)' : 'var(--blue)'}; color: ${isRest ? '#052010' : '#ffffff'}">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span>${isRest ? '享受完毕' : '完成了'}</span>
+                    </button>
+                  </div>
+
+                  ${!isRest
+                    ? `<div class="flex items-center justify-center gap-6 mt-5 pt-4 text-xs font-medium" style="border-top: 1px solid var(--border-sep); color: var(--ink-3)">
+                         ${state.today.length > 1
+                           ? `<button id="btn-cycle-next" type="button" class="ios-press py-1" style="color: var(--ink-2)">换一件（${state.activeIndex + 1}/${state.today.length}）</button>`
+                           : `<span>今日仅此 1 件</span>`}
+                         <button id="btn-defer-freeze" type="button" class="ios-press py-1">先放回冷冻库</button>
+                       </div>`
+                    : ''}
+                `
+                : `<div class="py-8">
+                     <p class="text-[17px] font-semibold mb-1.5">今日单线程队列已清空</p>
+                     <p class="text-[13px] mb-6" style="color: var(--ink-2)">去挑 1 件小事，或者切到「安心玩」彻底放松。</p>
+                     <div class="flex items-center justify-center gap-2.5">
+                       <button id="btn-go-pick" type="button" class="ios-press h-11 px-5 rounded-full text-sm font-semibold" style="background: var(--blue); color: #fff">去挑 1 件事</button>
+                       <button id="btn-go-rest" type="button" class="ios-press h-11 px-5 rounded-full text-sm font-semibold" style="background: var(--mint-soft); color: var(--mint)">安心玩</button>
+                     </div>
+                   </div>`
+              }
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.fm-btn').forEach((b) => b.addEventListener('click', () => {
+          stopTimer(); sessionSec = 0; state.focusMode = b.dataset.fm; saveState(); hapticAndSound('tap'); render();
+        }));
+        stage.querySelectorAll('.en-btn').forEach((b) => b.addEventListener('click', () => {
+          state.energy = b.dataset.en; saveState(); hapticAndSound('tap'); render();
+        }));
+        stage.querySelectorAll('.rp-btn').forEach((b) => b.addEventListener('click', () => {
+          state.restTitle = b.dataset.rp; saveState(); hapticAndSound('tap'); render();
+        }));
+
+        const mi = document.getElementById('micro-input');
+        if (mi) mi.addEventListener('input', (e) => { state.microStep = e.target.value; saveState(); });
+
+        const bt = document.getElementById('btn-timer-toggle');
+        if (bt) bt.addEventListener('click', toggleTimer);
+
+        const bd = document.getElementById('btn-task-done');
+        if (bd) bd.addEventListener('click', () => {
+          const elapsed = sessionSec;
+          stopTimer(); sessionSec = 0;
+          if (isRest) {
+            state.done.unshift({ id: uid(), text: state.restTitle, mode: 'rest', sec: elapsed, at: Date.now() });
+            hapticAndSound('done');
+            toast('安心休息完成 · 秩序 +1', 'var(--mint-bright)');
+          } else if (current) {
+            const [item] = state.today.splice(state.activeIndex, 1);
+            const label = state.energy === 'low' && state.microStep.trim() ? state.microStep.trim() + '（微启动）' : item.text;
+            state.done.unshift({ id: item.id, text: label, mode: 'work', sec: elapsed, at: Date.now() });
+            state.microStep = '';
+            if (state.activeIndex >= state.today.length) state.activeIndex = 0;
+            hapticAndSound('done');
+            toast('完成一件小事 · 秩序 +1', 'var(--mint-bright)');
+          }
+          saveState();
+          render();
+        });
+
+        const bn = document.getElementById('btn-cycle-next');
+        if (bn) bn.addEventListener('click', () => {
+          stopTimer(); sessionSec = 0; state.microStep = '';
+          state.activeIndex = (state.activeIndex + 1) % state.today.length;
+          saveState(); hapticAndSound('tap'); render();
+        });
+
+        const df = document.getElementById('btn-defer-freeze');
+        if (df) df.addEventListener('click', () => {
+          if (!current) return;
+          stopTimer(); sessionSec = 0; state.microStep = '';
+          const [item] = state.today.splice(state.activeIndex, 1);
+          state.freeze.unshift(item);
+          if (state.activeIndex >= state.today.length) state.activeIndex = 0;
+          saveState(); hapticAndSound('tap'); toast('已无痛放回冷冻库', 'var(--ink-3)'); render();
+        });
+
+        const gp = document.getElementById('btn-go-pick');
+        if (gp) gp.addEventListener('click', () => { state.tab = state.dump.length ? 'triage' : 'dump'; saveState(); hapticAndSound('tap'); render(); });
+        const gr = document.getElementById('btn-go-rest');
+        if (gr) gr.addEventListener('click', () => { state.focusMode = 'rest'; saveState(); hapticAndSound('tap'); render(); });
+      }
+
+      // 4. ORDER LOG & CLOSURE SCREEN
+      function renderOrder(stage) {
+        const mins = Math.floor(state.focusSecondsTotal / 60);
+        const rows = state.done.length === 0
+          ? `<div class="py-10 px-6 text-center">
+               <p class="text-[15px] font-semibold mb-1">今天刚起步</p>
+               <p class="text-[13px]" style="color: var(--ink-3)">不需要先变好再行动，踏出第一步时你已经在变好。</p>
+             </div>`
+          : state.done.map((item) => `
+              <div class="ios-list-row flex items-center gap-3 px-4 py-3.5">
+                <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style="background: var(--mint-soft); color: var(--mint)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[15px] leading-snug break-words" style="color: var(--ink-1)">${esc(item.text)}</p>
+                  <p class="text-[12px] tabular mt-0.5" style="color: var(--ink-3)">${fmtClock(item.at)} · ${item.mode === 'rest' ? '安心玩' : '单线程完成'}${item.sec > 0 ? ' · ' + fmtTimer(item.sec) : ''}</p>
+                </div>
+              </div>
+            `).join('');
+
+        stage.innerHTML = `
+          <div class="screen-in flex flex-col gap-4">
+            <!-- Unified Apple Health Style Metrics Card -->
+            <div class="liquid-glass rounded-[28px] p-5">
+              <div class="grid grid-cols-3 divide-x" style="border-color: var(--border-sep)">
+                <div class="pr-3 text-center">
+                  <div class="text-[28px] font-bold tabular leading-tight" style="color: var(--mint)">${state.done.length}</div>
+                  <div class="text-[11px] font-medium mt-1" style="color: var(--ink-3)">完成小事</div>
+                </div>
+                <div class="px-3 text-center">
+                  <div class="text-[28px] font-bold tabular leading-tight" style="color: var(--blue)">${mins}<span class="text-sm font-semibold ml-0.5">m</span></div>
+                  <div class="text-[11px] font-medium mt-1" style="color: var(--ink-3)">专注时长</div>
+                </div>
+                <div class="pl-3 text-center">
+                  <div class="text-[28px] font-bold tabular leading-tight" style="color: var(--iris)">${state.releasedNoise}</div>
+                  <div class="text-[11px] font-medium mt-1" style="color: var(--ink-3)">释放杂念</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inset List -->
+            <div class="liquid-glass rounded-[26px] overflow-hidden">
+              <div class="px-4 py-3 flex items-center justify-between" style="border-bottom: 1px solid var(--border-sep)">
+                <span class="text-xs font-semibold" style="color: var(--ink-3)">今日秩序记录</span>
+                <button id="btn-open-sheet" type="button" class="ios-press text-xs font-semibold" style="color: var(--blue)">温柔结案</button>
+              </div>
+              <div>${rows}</div>
+            </div>
+          </div>
+        `;
+
+        const openBtn = document.getElementById('btn-open-sheet');
+        if (openBtn) {
+          openBtn.addEventListener('click', () => {
+            const left = state.today.length;
+            document.getElementById('sheet-summary').textContent =
+              `今天你建立了 ${state.done.length} 份秩序，释放了 ${state.releasedNoise} 条杂念。${left > 0 ? `未完成的 ${left} 件事将无痛退回冷冻库。` : '今日队列已全部清空。'}`;
+            document.getElementById('closure-sheet').classList.add('open');
+            hapticAndSound('tap');
+          });
+        }
+      }
+
+      // Global Wiring
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.tab === btn.dataset.tab) return;
+          state.tab = btn.dataset.tab;
+          saveState();
+          hapticAndSound('tap');
+          render();
+        });
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        syncTheme();
+        hapticAndSound('tap');
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        syncSound();
+        if (state.sound) hapticAndSound('tap');
+        toast(state.sound ? '已开启触觉提示音' : '已静音', 'var(--ink-3)');
+      });
+
+      document.getElementById('btn-kind-toggle').addEventListener('click', () => {
+        state.inputKind = state.inputKind === 'task' ? 'noise' : 'task';
+        saveState();
+        syncComposerKind();
+        hapticAndSound('tap');
+        document.getElementById('dump-input').focus();
+      });
+
+      document.getElementById('dump-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('dump-input');
+        const txt = (inp.value || '').trim();
+        if (!txt) return;
+        state.dump.unshift({ id: uid(), text: txt, kind: state.inputKind, at: Date.now() });
+        inp.value = '';
+        saveState();
+        hapticAndSound('tap');
+        toast(state.inputKind === 'noise' ? '情绪已倒出大脑' : '已移出脑海', state.inputKind === 'noise' ? 'var(--iris)' : 'var(--blue)');
+        render();
+      });
+
+      function closeSheet() { document.getElementById('closure-sheet').classList.remove('open'); }
+      document.getElementById('btn-sheet-cancel').addEventListener('click', closeSheet);
+      document.getElementById('closure-sheet').addEventListener('click', (e) => {
+        if (e.target.id === 'closure-sheet') closeSheet();
+      });
+      document.getElementById('btn-sheet-confirm').addEventListener('click', () => {
+        stopTimer(); sessionSec = 0;
+        if (state.today.length) {
+          state.freeze = state.today.concat(state.freeze);
+          state.today = [];
+        }
+        state.done = [];
+        state.releasedNoise = 0;
+        state.focusSecondsTotal = 0;
+        state.microStep = '';
+        state.tab = 'dump';
+        saveState();
+        closeSheet();
+        hapticAndSound('done');
+        toast('今日已无罪结案，安心休息', 'var(--mint-bright)');
+        render();
+      });
+
+      syncTheme();
+      syncSound();
+      render();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
