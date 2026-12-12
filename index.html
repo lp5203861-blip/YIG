@@ -561,24 +561,86 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    /* Official Apple iOS 26 Liquid Glass Droplet Lens */
     .dock-slider {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
+      top: 5px;
+      bottom: 5px;
       left: 6px;
       width: calc((100% - 12px) / 4);
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      background:
+        radial-gradient(120% 90% at var(--sheen-x, 50%) 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.14) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.1) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(210%) brightness(1.14);
+      backdrop-filter: blur(12px) saturate(210%) brightness(1.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 8px 22px -6px rgba(0, 0, 0, 0.45),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
+        inset 1px 0 1px rgba(130, 195, 255, 0.28),
+        inset -1px 0 1px rgba(200, 165, 255, 0.24);
       pointer-events: none;
       will-change: transform;
+      transform-origin: center center;
       z-index: 1;
+      overflow: hidden;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .dock-slider::before {
+      content: "";
+      position: absolute;
+      inset: 1px 8px auto 8px;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .dock-slider::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 1px 10px;
+      height: 30%;
+      border-radius: 999px;
+      background: radial-gradient(80% 100% at var(--sheen-x, 50%) 100%, rgba(110, 190, 255, 0.35), transparent 72%);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .dock-slider.lifted {
+      background:
+        radial-gradient(120% 95% at var(--sheen-x, 50%) 0%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.2) 100%);
+      -webkit-backdrop-filter: blur(16px) saturate(240%) brightness(1.25) contrast(1.06);
+      backdrop-filter: blur(16px) saturate(240%) brightness(1.25) contrast(1.06);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 14px 30px -6px rgba(0, 0, 0, 0.55),
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 3px rgba(130, 200, 255, 0.32),
+        inset 1.5px 0 2px rgba(100, 185, 255, 0.42),
+        inset -1.5px 0 2px rgba(210, 165, 255, 0.38);
     }
     html[data-theme="light"] .dock-slider {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 252, 0.9) 100%);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+      background:
+        radial-gradient(120% 90% at var(--sheen-x, 50%) 0%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-backdrop-filter: blur(8px) saturate(200%) brightness(1.08);
+      backdrop-filter: blur(8px) saturate(200%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 8px 20px -6px rgba(15, 23, 42, 0.16),
+        inset 0 2px 1px #ffffff,
+        inset 0 -1.5px 2px rgba(0, 112, 243, 0.14),
+        inset 1px 0 1.5px rgba(0, 140, 255, 0.18),
+        inset -1px 0 1.5px rgba(140, 90, 255, 0.15);
+    }
+    html[data-theme="light"] .dock-slider.lifted {
+      -webkit-backdrop-filter: blur(3px) saturate(230%) brightness(1.12) contrast(1.06);
+      backdrop-filter: blur(3px) saturate(230%) brightness(1.12) contrast(1.06);
+      box-shadow:
+        0 14px 28px -6px rgba(15, 23, 42, 0.22),
+        inset 0 2px 2px #ffffff,
+        inset 0 -2px 3px rgba(0, 122, 255, 0.22);
     }
     .nav-item {
       height: 52px;
@@ -595,10 +657,11 @@
       z-index: 2;
       font-size: 10px;
       font-weight: 600;
-      transition: color 180ms ease;
+      transition: color 180ms ease, transform 240ms var(--ease);
     }
     .nav-item.active {
       color: var(--blue);
+      transform: scale(1.06);
     }
     .nav-badge {
       position: absolute;
@@ -1907,33 +1970,53 @@
         return (over * limit) / (limit + Math.abs(over));
       }
 
+      let dockScaleVel = 0;
+
       function applyDockTransform() {
         if (!sliderEl) return;
         const pct = dockPos * 100;
-        const stretch = 1 + Math.min(0.08, Math.abs(dockVel) * 0.012);
-        const sx = dockScale * stretch;
-        const sy = dockScale / Math.sqrt(stretch);
-        sliderEl.style.transform = `translate3d(${pct}%, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        // Authentic iOS 26 Liquid Glass droplet velocity stretch + dynamic specular sheen
+        const speed = Math.min(18, Math.abs(dockVel));
+        const stretchX = 1 + speed * 0.016;
+        const squishY = 1 - speed * 0.0065;
+        const sx = dockScale * stretchX;
+        const sy = (dockDragging ? dockScale * 1.04 : dockScale) * squishY;
+        const sheen = Math.max(15, Math.min(85, 50 + dockVel * 2.4));
+        sliderEl.style.setProperty('--sheen-x', sheen.toFixed(1) + '%');
+        sliderEl.style.transform = `translate3d(${pct.toFixed(3)}%, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
       }
 
       function tickDockSpring() {
         dockRaf = null;
+        const dt = 1 / 60;
         if (!dockDragging) {
-          const stiffness = 260;
-          const damping = 22; // Critically-leaning spring with subtle Apple settle
-          const dt = 1 / 60;
-          const force = (dockTarget - dockPos) * stiffness;
-          dockVel = (dockVel + force * dt) * Math.exp(-damping * dt);
+          // Underdamped liquid-glass spring (slight organic Apple droplet bounce on settle)
+          const k = 360;
+          const c = 21;
+          const acc = (dockTarget - dockPos) * k - dockVel * c;
+          dockVel += acc * dt;
           dockPos += dockVel * dt;
         }
-        dockScale += (dockScaleTarget - dockScale) * 0.28;
+        // Spring-driven liquid inflation / deflation
+        const sk = 420;
+        const sc = 24;
+        const sAcc = (dockScaleTarget - dockScale) * sk - dockScaleVel * sc;
+        dockScaleVel += sAcc * dt;
+        dockScale += dockScaleVel * dt;
+
         applyDockTransform();
 
-        const settled = !dockDragging && Math.abs(dockTarget - dockPos) < 0.0015 && Math.abs(dockVel) < 0.002 && Math.abs(dockScaleTarget - dockScale) < 0.002;
+        const settled = !dockDragging
+          && Math.abs(dockTarget - dockPos) < 0.0012
+          && Math.abs(dockVel) < 0.002
+          && Math.abs(dockScaleTarget - dockScale) < 0.0015
+          && Math.abs(dockScaleVel) < 0.002;
         if (settled) {
           dockPos = dockTarget;
           dockVel = 0;
           dockScale = dockScaleTarget;
+          dockScaleVel = 0;
+          if (sliderEl) sliderEl.classList.remove('lifted');
           applyDockTransform();
         } else {
           dockRaf = requestAnimationFrame(tickDockSpring);
@@ -1947,8 +2030,13 @@
       function switchTab(nextTab, injectVel) {
         const idx = TAB_ORDER.indexOf(nextTab);
         if (idx === -1) return;
+        const moving = Math.abs(idx - dockPos) > 0.15;
         dockTarget = idx;
         if (typeof injectVel === 'number') dockVel = injectVel;
+        if (moving && sliderEl) {
+          sliderEl.classList.add('lifted');
+          dockScale = Math.max(dockScale, 1.08);
+        }
         dockScaleTarget = 1;
         startDockLoop();
         if (state.tab === nextTab) return;
@@ -1968,7 +2056,8 @@
           downX = lastX = e.clientX;
           lastT = performance.now();
           releaseVelTabs = 0;
-          dockScaleTarget = 1.065;
+          dockScaleTarget = 1.14;
+          if (sliderEl) sliderEl.classList.add('lifted');
           dockLastCross = Math.round(Math.max(0, Math.min(3, dockPos)));
           try { dockEl.setPointerCapture(e.pointerId); } catch (err) {}
           startDockLoop();
