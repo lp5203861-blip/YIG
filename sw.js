@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yig-ios-v7';
+const CACHE_NAME = 'yig-ios-v8';
 self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))));

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YIG" />
-  <meta name="theme-color" content="#0A0C10" id="meta-theme-color" />
+  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <title>YIG · 一次一件事</title>
@@ -43,20 +43,20 @@
     }
 
     html[data-theme="light"] {
-      --bg: #eef0f5;
+      --bg: #f8f9fb;
       --bg-elev: #ffffff;
-      --surface: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 248, 252, 0.94) 100%);
+      --surface: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
       --surface-flat: #ffffff;
-      --surface-soft: rgba(15, 23, 42, 0.045);
-      --surface-hover: rgba(15, 23, 42, 0.08);
-      --dock-bg: rgba(255, 255, 255, 0.86);
-      --rim: rgba(255, 255, 255, 0.95);
-      --border: rgba(15, 23, 42, 0.085);
-      --sep: rgba(15, 23, 42, 0.065);
-      --ink-1: #11141c;
-      --ink-2: #4f586b;
-      --ink-3: #80899c;
-      --blue: #0070f3;
+      --surface-soft: rgba(0, 0, 0, 0.042);
+      --surface-hover: rgba(0, 0, 0, 0.075);
+      --dock-bg: rgba(255, 255, 255, 0.84);
+      --rim: rgba(255, 255, 255, 1);
+      --border: rgba(0, 0, 0, 0.075);
+      --sep: rgba(0, 0, 0, 0.065);
+      --ink-1: #0b0c0e;
+      --ink-2: #525760;
+      --ink-3: #868b95;
+      --blue: #007aff;
       --blue-soft: rgba(0, 112, 243, 0.1);
       --jade: #12995d;
       --jade-soft: rgba(18, 153, 93, 0.11);
@@ -561,34 +561,35 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    /* 100% WebKit/Safari-Native Crystal Liquid Glass (zero mask-composite / url() breakage) */
+    /* Exact Apple iOS 26 Floating Pill + Protruding 3D Crystal Water-Droplet Lens */
+    .bottom-dock {
+      overflow: visible !important;
+    }
     .bottom-dock.dock-glass {
-      background: rgba(26, 29, 36, 0.56);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(28, 30, 36, 0.72);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        0 16px 38px -10px rgba(0, 0, 0, 0.65),
-        0 2px 6px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        0 14px 34px -8px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 300ms var(--ease);
     }
     html[data-theme="light"] .bottom-dock.dock-glass {
-      background: rgba(255, 255, 255, 0.66);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.86);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.07);
       box-shadow:
-        0 14px 34px -10px rgba(15, 23, 42, 0.16),
-        0 2px 6px rgba(15, 23, 42, 0.06),
-        inset 0 1px 0 #ffffff,
-        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+        0 10px 30px -6px rgba(0, 0, 0, 0.11),
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     .bottom-dock-wrap.compact .bottom-dock {
-      transform: translate3d(0, 4px, 0) scale(0.95);
+      transform: translate3d(0, 4px, 0) scale(0.96);
     }
 
+    /* Resting pill: subtle quiet glass seat */
     .dock-slider {
       position: absolute;
       top: 5px;
@@ -596,55 +597,82 @@
       left: 6px;
       width: calc((100% - 12px) / 4);
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 4px 14px -4px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: none;
       will-change: transform;
       transform-origin: center center;
-      z-index: 1;
-      transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      z-index: 3; /* Sits OVER icons like a real crystal droplet lens, with 100% clear center! */
+      transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
     html[data-theme="light"] .dock-slider {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.68) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 4px 12px -3px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 #ffffff,
-        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+      background: rgba(0, 0, 0, 0.052);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Lifted Crystal Glass Lens on Touch/Drag (100% WebKit-safe) */
+    /* Lifted 3D Crystal Water-Droplet Lens (protrudes above & below bar, crystal clear center, thick refractive glass wall!) */
     .dock-slider.lifted {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.12) 100%);
-      -webkit-backdrop-filter: blur(4px) saturate(200%) brightness(1.16);
-      backdrop-filter: blur(4px) saturate(200%) brightness(1.16);
-      border: 1px solid rgba(255, 255, 255, 0.58);
+      background: radial-gradient(
+        ellipse 72% 68% at 50% 48%,
+        rgba(255, 255, 255, 0.01) 0%,
+        rgba(255, 255, 255, 0.03) 58%,
+        rgba(255, 255, 255, 0.22) 86%,
+        rgba(255, 255, 255, 0.42) 100%
+      );
+      -webkit-backdrop-filter: blur(0.4px) saturate(145%) contrast(1.06) brightness(1.05);
+      backdrop-filter: blur(0.4px) saturate(145%) contrast(1.06) brightness(1.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
       box-shadow:
-        0 12px 26px -6px rgba(0, 0, 0, 0.54),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.26);
+        0 12px 28px -4px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 3px 5px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.28),
+        inset 4px 0 6px rgba(90, 185, 255, 0.24),
+        inset -4px 0 6px rgba(155, 115, 255, 0.22);
     }
     html[data-theme="light"] .dock-slider.lifted {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.42) 100%);
-      -webkit-backdrop-filter: blur(4px) saturate(200%) brightness(1.06);
-      backdrop-filter: blur(4px) saturate(200%) brightness(1.06);
-      border: 1px solid #ffffff;
+      background: radial-gradient(
+        ellipse 74% 70% at 50% 48%,
+        rgba(255, 255, 255, 0.01) 0%,
+        rgba(255, 255, 255, 0.04) 56%,
+        rgba(255, 255, 255, 0.52) 86%,
+        rgba(255, 255, 255, 0.88) 100%
+      );
+      -webkit-backdrop-filter: blur(0.4px) saturate(135%) contrast(1.05) brightness(1.02);
+      backdrop-filter: blur(0.4px) saturate(135%) contrast(1.05) brightness(1.02);
+      border: 1.5px solid rgba(255, 255, 255, 0.98);
       box-shadow:
-        0 12px 24px -6px rgba(15, 23, 42, 0.2),
-        inset 0 1.5px 0 #ffffff,
-        inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+        0 12px 28px -4px rgba(0, 0, 0, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.07),
+        inset 0 3px 5px rgba(255, 255, 255, 1),
+        inset 0 -4px 6px rgba(0, 0, 0, 0.08),
+        inset 4px 0 6px rgba(0, 145, 255, 0.22),
+        inset -4px 0 6px rgba(130, 100, 255, 0.18);
+    }
+    /* Crisp top curved meniscus reflection inside lifted glass droplet */
+    .dock-slider::after {
+      content: "";
+      position: absolute;
+      inset: 2px 14% auto 14%;
+      height: 30%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0;
+      transition: opacity 150ms ease;
+      pointer-events: none;
+    }
+    .dock-slider.lifted::after {
+      opacity: 0.9;
     }
 
     .nav-item {
-      height: 52px;
+      height: 54px;
       border-radius: 999px;
       border: 0;
       background: transparent;
-      color: var(--ink-3);
+      color: var(--ink-1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -654,8 +682,8 @@
       z-index: 2;
       font-size: 10px;
       font-weight: 600;
-      will-change: transform;
-      transition: color 140ms ease;
+      will-change: transform, filter;
+      transition: color 120ms ease;
     }
     .nav-item.active {
       color: var(--blue);
@@ -766,7 +794,7 @@
       <div>
         <div class="brand-eyebrow">
           <span class="brand-dot"></span>
-          <span>YIG · v2.5</span>
+          <span>YIG · v3.0</span>
           <span style="opacity:.4">·</span>
           <span id="date-label"></span>
         </div>
@@ -842,11 +870,11 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'yig_studio_v2';
+      const STORAGE_KEY = 'yig_studio_v3';
       const MAX_TODAY = 3;
 
       const defaultState = {
-        theme: 'dark',
+        theme: 'light',
         sound: true,
         ambient: 'off', // 'off' | 'rain' | 'brown'
         tab: 'dump',
@@ -1976,24 +2004,30 @@
       function applyDockTransform() {
         if (!sliderEl) return;
         const pct = dockPos * 100;
-        const liftFactor = Math.max(0, Math.min(1, (dockScale - 1) / 0.16));
-        // Authentic iOS 26 Liquid Glass droplet stretch & specular shift
+        const liftFactor = Math.max(0, Math.min(1, (dockScale - 1) / 0.18));
         const speed = Math.min(18, Math.abs(dockVel));
-        const stretchX = 1 + speed * 0.018;
-        const squishY = 1 - speed * 0.007;
-        const sx = dockScale * stretchX;
-        const sy = (1 + (dockScale - 1) * 1.22) * squishY;
-        const rimAngle = Math.max(108, Math.min(168, 138 + dockVel * 2.2));
-        sliderEl.style.setProperty('--rim-angle', rimAngle.toFixed(1) + 'deg');
+        const stretchX = 1 + speed * 0.016;
+        const squishY = 1 - speed * 0.006;
+        // Protrudes vertically above & below the tab bar just like iOS 26 Apple Music!
+        const sx = (1 + (dockScale - 1) * 1.12) * stretchX;
+        const sy = (1 + (dockScale - 1) * 1.65) * squishY;
         sliderEl.style.transform = `translate3d(${pct.toFixed(3)}%, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
 
-        // Real-time optical lensing on the icons underneath (120fps on iOS Safari!)
+        // Real-time crystal droplet lensing + rim chromatic refraction on icons underneath
         for (let i = 0; i < navItemEls.length; i++) {
           const dist = i - dockPos;
-          const prox = Math.exp(-dist * dist * 3.4);
-          const mag = 1 + (0.04 + 0.14 * liftFactor) * prox;
-          const refractX = dist * Math.exp(-dist * dist * 2.4) * 5.5 * liftFactor;
+          const absD = Math.abs(dist);
+          const prox = Math.exp(-dist * dist * 3.6);
+          const rimZone = Math.exp(-Math.pow(absD - 0.56, 2) * 14) * liftFactor;
+          const mag = 1 + (0.03 + 0.14 * liftFactor) * prox;
+          const refractX = dist * Math.exp(-dist * dist * 2.6) * 6.5 * liftFactor;
           navItemEls[i].style.transform = `translate3d(${refractX.toFixed(2)}px, 0, 0) scale(${mag.toFixed(4)})`;
+          if (rimZone > 0.12) {
+            const split = (rimZone * 1.8).toFixed(2);
+            navItemEls[i].style.filter = `drop-shadow(-${split}px 0 0 rgba(0, 145, 255, ${(rimZone * 0.55).toFixed(2)})) drop-shadow(${split}px 0 0 rgba(145, 95, 255, ${(rimZone * 0.42).toFixed(2)}))`;
+          } else {
+            navItemEls[i].style.filter = '';
+          }
         }
       }
 
