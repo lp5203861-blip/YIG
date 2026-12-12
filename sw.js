@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yig-ios-v2';
+const CACHE_NAME = 'yig-ios-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -541,25 +541,47 @@
       line-height: 1;
     }
 
-    /* Bottom Floating Navigation Dock */
+    /* Bottom Floating Navigation Dock (iOS 26 Scrubbable Liquid Glass Pill) */
     .bottom-dock-wrap {
       position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: calc(var(--safe-bottom) + 14px);
-      width: calc(100% - 28px);
+      left: 14px;
+      right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
       max-width: 452px;
+      margin: 0 auto;
       z-index: 40;
     }
     .bottom-dock {
+      position: relative;
       border-radius: 999px;
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .dock-slider {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+      will-change: transform;
+      z-index: 1;
+    }
+    html[data-theme="light"] .dock-slider {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 252, 0.9) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
     }
     .nav-item {
-      height: 54px;
+      height: 52px;
       border-radius: 999px;
       border: 0;
       background: transparent;
@@ -570,13 +592,13 @@
       justify-content: center;
       gap: 3px;
       position: relative;
+      z-index: 2;
       font-size: 10px;
       font-weight: 600;
+      transition: color 180ms ease;
     }
     .nav-item.active {
-      background: var(--surface-hover);
       color: var(--blue);
-      box-shadow: inset 0 1px 0 var(--rim);
     }
     .nav-badge {
       position: absolute;
@@ -716,7 +738,8 @@
 
   <!-- Floating Bottom Tab Bar -->
   <nav class="bottom-dock-wrap" aria-label="底部导航">
-    <div class="bottom-dock dock-glass">
+    <div id="bottom-dock" class="bottom-dock dock-glass">
+      <div id="dock-slider" class="dock-slider" aria-hidden="true"></div>
       <button type="button" data-tab="dump" class="nav-item press">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         <span>倒空</span>
@@ -1283,12 +1306,15 @@
 
         const ta = document.getElementById('dump-textarea');
         if (ta) {
-          ta.addEventListener('input', () => {
+          const syncDraft = () => {
             state.draft = ta.value;
             saveState();
-          });
+          };
+          ta.addEventListener('input', syncDraft);
+          ta.addEventListener('change', syncDraft);
+          ta.addEventListener('compositionend', syncDraft);
           ta.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
               e.preventDefault();
               commitDraft(false);
             }
@@ -1296,14 +1322,18 @@
         }
 
         function commitDraft(splitMode) {
-          const text = (state.draft || '').trim();
+          if (isRecording && recognition) {
+            try { recognition.stop(); } catch (err) {}
+          }
+          const liveVal = ta ? ta.value : '';
+          const text = (liveVal || state.draft || '').trim();
           if (!text) {
             toast('先说一句或写点什么再卸货', 'var(--amber)');
             if (ta) ta.focus();
             return;
           }
           const parts = splitMode
-            ? text.split(/[，。；;\n]+/).map((s) => s.trim()).filter((s) => s.length > 0)
+            ? text.split(/[，。；;,\n]+/).map((s) => s.trim()).filter((s) => s.length > 0)
             : [text];
           parts.reverse().forEach((p) => {
             let k = state.inputKind;
@@ -1314,9 +1344,10 @@
             state.dump.unshift({ id: uid(), text: p, kind: k, at: Date.now() });
           });
           state.draft = '';
+          if (ta) ta.value = '';
           saveState();
-          feedback('tap');
-          toast(parts.length > 1 ? `已拆成 ${parts.length} 条卸出大脑` : '已卸出大脑，后台负荷已标记', 'var(--blue)');
+          feedback('done');
+          toast(parts.length > 1 ? `已拆成 ${parts.length} 条卸出大脑` : '已卸出大脑，后台负荷已更新', 'var(--blue)');
           render(false);
         }
 
@@ -1857,17 +1888,160 @@
         });
       }
 
-      // Global Wiring
-      document.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (state.tab === btn.dataset.tab) return;
-          state.tab = btn.dataset.tab;
-          saveState();
-          feedback('tap');
-          render(true);
-          window.scrollTo({ top: 0, behavior: 'instant' });
+      // Global Wiring: Apple iOS 26 Spring-Physics Scrubbable Liquid Glass Dock
+      const TAB_ORDER = ['dump', 'triage', 'focus', 'order'];
+      const dockEl = document.getElementById('bottom-dock');
+      const sliderEl = document.getElementById('dock-slider');
+
+      let dockPos = TAB_ORDER.indexOf(state.tab);
+      if (dockPos < 0) dockPos = 0;
+      let dockTarget = dockPos;
+      let dockVel = 0;
+      let dockScale = 1;
+      let dockScaleTarget = 1;
+      let dockRaf = null;
+      let dockDragging = false;
+      let dockLastCross = dockPos;
+
+      function rubberbandDock(over, limit = 0.38) {
+        return (over * limit) / (limit + Math.abs(over));
+      }
+
+      function applyDockTransform() {
+        if (!sliderEl) return;
+        const pct = dockPos * 100;
+        const stretch = 1 + Math.min(0.08, Math.abs(dockVel) * 0.012);
+        const sx = dockScale * stretch;
+        const sy = dockScale / Math.sqrt(stretch);
+        sliderEl.style.transform = `translate3d(${pct}%, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      }
+
+      function tickDockSpring() {
+        dockRaf = null;
+        if (!dockDragging) {
+          const stiffness = 260;
+          const damping = 22; // Critically-leaning spring with subtle Apple settle
+          const dt = 1 / 60;
+          const force = (dockTarget - dockPos) * stiffness;
+          dockVel = (dockVel + force * dt) * Math.exp(-damping * dt);
+          dockPos += dockVel * dt;
+        }
+        dockScale += (dockScaleTarget - dockScale) * 0.28;
+        applyDockTransform();
+
+        const settled = !dockDragging && Math.abs(dockTarget - dockPos) < 0.0015 && Math.abs(dockVel) < 0.002 && Math.abs(dockScaleTarget - dockScale) < 0.002;
+        if (settled) {
+          dockPos = dockTarget;
+          dockVel = 0;
+          dockScale = dockScaleTarget;
+          applyDockTransform();
+        } else {
+          dockRaf = requestAnimationFrame(tickDockSpring);
+        }
+      }
+
+      function startDockLoop() {
+        if (!dockRaf) dockRaf = requestAnimationFrame(tickDockSpring);
+      }
+
+      function switchTab(nextTab, injectVel) {
+        const idx = TAB_ORDER.indexOf(nextTab);
+        if (idx === -1) return;
+        dockTarget = idx;
+        if (typeof injectVel === 'number') dockVel = injectVel;
+        dockScaleTarget = 1;
+        startDockLoop();
+        if (state.tab === nextTab) return;
+        state.tab = nextTab;
+        saveState();
+        feedback('tap');
+        render(true);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      if (dockEl) {
+        let downX = 0, lastX = 0, lastT = 0, moved = false, releaseVelTabs = 0;
+
+        dockEl.addEventListener('pointerdown', (e) => {
+          dockDragging = true;
+          moved = false;
+          downX = lastX = e.clientX;
+          lastT = performance.now();
+          releaseVelTabs = 0;
+          dockScaleTarget = 1.065;
+          dockLastCross = Math.round(Math.max(0, Math.min(3, dockPos)));
+          try { dockEl.setPointerCapture(e.pointerId); } catch (err) {}
+          startDockLoop();
         });
-      });
+
+        dockEl.addEventListener('pointermove', (e) => {
+          if (!dockDragging) return;
+          const rect = dockEl.getBoundingClientRect();
+          const innerW = Math.max(1, rect.width - 12);
+          const tabW = innerW / 4;
+          if (Math.abs(e.clientX - downX) > 6) moved = true;
+
+          const now = performance.now();
+          const dt = Math.max(1, now - lastT);
+          releaseVelTabs = ((e.clientX - lastX) / tabW) / (dt / 1000);
+          lastX = e.clientX;
+          lastT = now;
+
+          if (!moved) return;
+          const relX = e.clientX - (rect.left + 6) - tabW / 2;
+          let rawIdx = relX / tabW;
+          if (rawIdx < 0) rawIdx = rubberbandDock(rawIdx);
+          else if (rawIdx > 3) rawIdx = 3 + rubberbandDock(rawIdx - 3);
+
+          dockPos = rawIdx;
+          dockVel = Math.max(-14, Math.min(14, releaseVelTabs));
+
+          const nearest = Math.max(0, Math.min(3, Math.round(rawIdx)));
+          if (nearest !== dockLastCross) {
+            dockLastCross = nearest;
+            feedback('tap');
+            document.querySelectorAll('.nav-item').forEach((btn, i) => {
+              btn.classList.toggle('active', i === nearest);
+            });
+          }
+          startDockLoop();
+        });
+
+        const endDock = (e) => {
+          if (!dockDragging) return;
+          dockDragging = false;
+          dockScaleTarget = 1;
+          const rect = dockEl.getBoundingClientRect();
+          const innerW = Math.max(1, rect.width - 12);
+          const tabW = innerW / 4;
+
+          let chosenIdx;
+          if (!moved) {
+            const tapIdx = Math.floor((e.clientX - (rect.left + 6)) / tabW);
+            chosenIdx = Math.max(0, Math.min(3, tapIdx));
+          } else {
+            // Apple momentum projection for flick across tabs
+            const projected = dockPos + releaseVelTabs * 0.085;
+            chosenIdx = Math.max(0, Math.min(3, Math.round(projected)));
+          }
+          switchTab(TAB_ORDER[chosenIdx], Math.max(-12, Math.min(12, releaseVelTabs * 0.6)));
+        };
+
+        dockEl.addEventListener('pointerup', endDock);
+        dockEl.addEventListener('pointercancel', endDock);
+      }
+
+      // Keep dock slider synced on programmatic tab switches (like clicking "去分流减负" or live pill)
+      const origRender = render;
+      render = function (forceAnimate) {
+        const idx = TAB_ORDER.indexOf(state.tab);
+        if (idx >= 0 && !dockDragging) {
+          dockTarget = idx;
+          startDockLoop();
+        }
+        origRender(forceAnimate);
+      };
+      applyDockTransform();
 
       document.getElementById('live-pill').addEventListener('click', () => {
         state.tab = 'focus';
